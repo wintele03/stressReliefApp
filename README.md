@@ -1,7 +1,40 @@
 # stressfree
 
-A new Flutter project.
+This project is an application for users to use when they are stressed.
+TODO: add more description
 
+
+## Features: 
+
+ - TODO
+
+
+## Why is this useful?: 
+
+ - TODO
+
+
+## Authors
+ - Carter E 
+ - Jared M 
+ - Kaitlyn D, 
+ - Lily W 
+ - Star F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### This was the original readme which was left for its resources
 ## Getting Started
 
 This project is a starting point for a Flutter application.
