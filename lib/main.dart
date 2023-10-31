@@ -40,6 +40,17 @@ class Home extends StatelessWidget {
                           return MyApp();
                         }));
                       },
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          primary: Colors.blue
+                      ),
+                      child: Text('Alarm'),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                          return AlarmApp();
+                        }));
+                      },
                     )
                   ],
                 )
@@ -83,6 +94,49 @@ class _MyApp extends State<MyApp> {
   }
 }
 
+class AlarmApp extends StatefulWidget {
+  @override
+  _AlarmApp createState() => _AlarmApp();
+  }
+
+  class _AlarmApp extends State<AlarmApp> {
+  @override
+  Widget build(BuildContext context) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text("All Alarms"),
+          centerTitle: true,
+        ),
+        body: Center(
+          child: Column(
+            children: <Widget>[
+
+
+            ]
+          )
+        ),
+          floatingActionButtonLocation:
+        FloatingActionButtonLocation.centerFloat,
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+              return CreateNewAlarm();
+            }));
+          },
+          child: const Icon(Icons.add),
+        ),
+      );
+  }
+
+  }
+
+
+class CreateNewAlarm extends StatefulWidget {
+  @override
+  _CreateNewAlarm createState() => _CreateNewAlarm();
+  }
+
+
 class RandomWords extends StatefulWidget {
   @override
   _RandomWordsState createState() => _RandomWordsState();
@@ -93,6 +147,31 @@ class LikedHistory extends StatefulWidget {
   _LikedHistoryState createState() => _LikedHistoryState();
 }
 
+class _CreateNewAlarm extends State<CreateNewAlarm> {
+
+  // create two text editing controllers
+  // this allows for hours and minutes to be taken as input
+  TextEditingController hourController = TextEditingController();
+  TextEditingController minuteController = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Information for new Alarm'),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          children: <Widget>[
+
+            ]
+        )
+      )
+    );
+  }
+
+
+}
 class _LikedHistoryState extends State<LikedHistory> {
   final dbRef = FirebaseDatabase.instance.reference().child("liked");
   final _biggerFont = TextStyle(fontSize: 18.0);
