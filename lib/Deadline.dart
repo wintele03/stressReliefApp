@@ -16,6 +16,69 @@ class _DeadlinesState extends State<Deadlines> {
       appBar: AppBar(
         title: Text('Upcoming deadlines'),
       ),
+      body: Center(
+          child: Column(
+            children: <Widget>[
+              Padding(
+                padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                ,),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    primary: Colors.green
+                ),
+                child: Text('add Deadlines'),
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                    return addDeadlines();
+                  }));
+                },
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    primary: Colors.green
+                ),
+                child: Text('see Deadlines'),
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                    return DeadlinesList();
+                  }));
+                },
+              )
+            ],
+          )
+      ),
+    );
+  }
+}
+class addDeadlines extends StatefulWidget {
+  @override
+  _addDeadlinesState createState() => _addDeadlinesState();
+}
+
+class _addDeadlinesState extends State<addDeadlines> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('add deadlines here: '),
+      ),
+    );
+  }
+}
+
+class DeadlinesList extends StatefulWidget {
+  @override
+  _DeadlinesListState createState() => _DeadlinesListState();
+}
+
+class _DeadlinesListState extends State<DeadlinesList> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Upcoming deadlines'),
+      ),
     );
   }
 }
