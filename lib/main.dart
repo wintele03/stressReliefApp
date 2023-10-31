@@ -1,5 +1,5 @@
 import 'dart:core';
-
+import 'Deadline.dart';
 import 'package:flutter/material.dart';
 import 'package:english_words/english_words.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -38,6 +38,17 @@ class Home extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                           return MyApp();
+                        }));
+                      },
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          primary: Colors.green
+                      ),
+                      child: Text('Add Deadline'),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                          return Deadlines();
                         }));
                       },
                     )
