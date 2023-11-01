@@ -5,6 +5,7 @@ import 'package:english_words/english_words.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'dart:math';
+import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
