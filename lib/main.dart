@@ -6,6 +6,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'dart:math';
 
+import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(Home());
@@ -110,12 +112,21 @@ class AlarmApp extends StatefulWidget {
         body: Center(
           child: Column(
             children: <Widget>[
-
-
+              Container(
+                child: ElevatedButton(
+                  onPressed: () {
+                    FlutterAlarmClock.showAlarms();
+                  },
+                  child: const Text(
+                    'Show All Alarms',
+                  )
+                )
+              )
             ]
           )
         ),
-          floatingActionButtonLocation:
+
+        floatingActionButtonLocation:
         FloatingActionButtonLocation.centerFloat,
         floatingActionButton: FloatingActionButton(
           onPressed: () {
@@ -163,10 +174,61 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
       body: Center(
         child: Column(
           children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: 40,
+                  width: 60,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.circular(11)
+                  ),
+                  child: Center(
+                    child: TextField(
+                      controller: hourController,
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 20),
+                Container(
+                  height: 40,
+                  width: 60,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.circular(11)
+                  ),
+                  child: Center(
+                    child: TextField(
+                      controller: minuteController,
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Container(
+              margin: const EdgeInsets.all(25),
+              child: TextButton(
+                child: const Text('Make New Alarm',),
+                onPressed: () {
+                  int hour;
+                  int minutes;
+                  hour = int.parse(hourController.text);
+                  minutes = int.parse(minuteController.text);
 
-            ]
-        )
-      )
+                  FlutterAlarmClock.createAlarm(hour, minutes);
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
