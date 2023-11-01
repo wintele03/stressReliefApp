@@ -173,7 +173,14 @@ class _addDeadlinesState extends State<addDeadlines> {
               child: Text('add Deadlines'),
               onPressed: () {
 
-              },
+                DateTime deadline = DateTime(int.parse(yearController.text),int.parse(monthController.text), int.parse(dayController.text), int.parse(hourController.text), int.parse(minuteController.text));
+              if (DateTime.now().isBefore(deadline)){
+                print('deadline added');
+              }
+              else{
+                print('deadline must be in the future');
+              }
+                },
             ),
       ]
           )
@@ -183,6 +190,7 @@ class _addDeadlinesState extends State<addDeadlines> {
     );
   }
 }
+
 
 class DeadlinesList extends StatefulWidget {
   @override
