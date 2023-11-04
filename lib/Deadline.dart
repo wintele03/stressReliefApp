@@ -1,10 +1,11 @@
 
+import 'dart:html';
+
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
-import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+//import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 
 class Deadlines extends StatefulWidget {
   @override
@@ -12,6 +13,7 @@ class Deadlines extends StatefulWidget {
 }
 
 class _DeadlinesState extends State<Deadlines> {
+  final Future<FirebaseApp> _fbApp = Firebase.initializeApp();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,6 +61,7 @@ class addDeadlines extends StatefulWidget {
 }
 
 class _addDeadlinesState extends State<addDeadlines> {
+  final databaseReference = FirebaseFirestore.instance.collection('deadlines');
   TextEditingController hourController = TextEditingController();
   TextEditingController minuteController = TextEditingController();
   TextEditingController monthController = TextEditingController();
@@ -78,7 +81,7 @@ class _addDeadlinesState extends State<addDeadlines> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Time:(hour, minute) '
+                'Time:(24-hour, minute) '
               ),
               Container(
                 height: 40,
@@ -175,7 +178,8 @@ class _addDeadlinesState extends State<addDeadlines> {
 
                 DateTime deadline = DateTime(int.parse(yearController.text),int.parse(monthController.text), int.parse(dayController.text), int.parse(hourController.text), int.parse(minuteController.text));
               if (DateTime.now().isBefore(deadline)){
-                print('deadline added');
+                //using the database's count, new entries will never write over other entries
+                writeDeadline(int.parse(databaseReference.count().toString()), deadline, nameController.text);
               }
               else{
                 print('deadline must be in the future');
@@ -189,8 +193,17 @@ class _addDeadlinesState extends State<addDeadlines> {
       )
     );
   }
+  void writeDeadline(int doc, DateTime time, String name){
+    databaseReference.doc(doc.toString()).set({"Time": time.toString(), "Name" : name});
+  }
+
 }
 
+class deadLines{
+
+
+
+}
 
 class DeadlinesList extends StatefulWidget {
   @override
