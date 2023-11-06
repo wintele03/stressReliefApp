@@ -263,14 +263,16 @@ class _DeadlinesListState extends State<DeadlinesList> {
         for (var docSnapshot in querySnapshot.docs) {
           print('${docSnapshot.id} => ${docSnapshot.data()}');
           deadlineList.add({docSnapshot.data()}.toString());
-          build(context);
+
         }
       },
 
       onError: (e) => print("Error completing: $e"),
 
     );
+    setState(() {
 
+    });
   }
 }
 
