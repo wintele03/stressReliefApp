@@ -224,35 +224,31 @@ class _DeadlinesListState extends State<DeadlinesList> {
         appBar: AppBar(
         title: Text('upcoming deadlines: '),
     ),
-    body: Center(
-    child:Column(children: <Widget>[
-    SizedBox(height: 30),
+    body:
             ListView.builder(
+
               shrinkWrap: true,
-              padding: EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(8.0),
               itemCount: deadlineList.length,
               itemBuilder: (BuildContext context, int index) {
                 return Card(
-                  child: Column(
+                    child: Column(
                     children: <Widget>[
-                      ListTile(
-                          trailing: Icon(Icons.delete),
-                          title: Text(deadlineList[index]),
+                    ListTile(
 
+                    trailing: Icon(Icons.delete),
+                       title: Text(deadlineList[index]),
+
+                    )
+                ]
                 )
-                   ]
-                   )
-                 );
-               }
+                );
+              }
             )
-            ]
-    )
 
-    )
-    );
+                   );
 
-          }
-
+               }
 
 
   Future<void> getDeadlines() async {
