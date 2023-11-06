@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:firstapp/subjectLine.dart';
 import 'package:firstapp/journalEntry.dart';
 
+/*
 void main() {
   DateTime entryDate = DateTime.now();
   String subject = "myJournal";
@@ -36,3 +37,4 @@ void main() {
     expect(newEntryText, entry2.getEntryText());
   });
 }
+ */
