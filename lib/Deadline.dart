@@ -1,11 +1,8 @@
 
-import 'dart:html';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'dart:math';
-//import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+
 
 class Deadlines extends StatefulWidget {
   @override
@@ -34,7 +31,7 @@ class _DeadlinesState extends State<Deadlines> {
                 child: Text('add Deadlines'),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                    return addDeadlines();
+                    return AddDeadLines();
                   }));
                 },
               ),
@@ -55,12 +52,13 @@ class _DeadlinesState extends State<Deadlines> {
     );
   }
 }
-class addDeadlines extends StatefulWidget {
+
+class AddDeadLines extends StatefulWidget {
   @override
-  _addDeadlinesState createState() => _addDeadlinesState();
+  _AddDeadLinesState createState() => _AddDeadLinesState();
 }
 
-class _addDeadlinesState extends State<addDeadlines> {
+class _AddDeadLinesState extends State<AddDeadLines> {
   final databaseReference = FirebaseFirestore.instance.collection('deadlines');
   TextEditingController hourController = TextEditingController();
   TextEditingController minuteController = TextEditingController();
@@ -118,7 +116,7 @@ class _addDeadlinesState extends State<addDeadlines> {
                 child: Center(
                   child:TextField(
                     controller: monthController,
-                    keyboardType: TextInputType.number,
+                    keyboardType: TextInputType.datetime,
                   ),
                 ),
               ),
@@ -129,7 +127,7 @@ class _addDeadlinesState extends State<addDeadlines> {
                   child: Center(
                     child: TextField(
                       controller: dayController,
-                      keyboardType: TextInputType.number,
+                      keyboardType: TextInputType.datetime,
                     ),
                   )
               ),
@@ -140,7 +138,7 @@ class _addDeadlinesState extends State<addDeadlines> {
                   child: Center(
                     child: TextField(
                       controller: yearController,
-                      keyboardType: TextInputType.number,
+                      keyboardType: TextInputType.datetime,
                     ),
                   )
               )
@@ -175,11 +173,15 @@ class _addDeadlinesState extends State<addDeadlines> {
               ),
               child: Text('add Deadlines'),
               onPressed: () {
-
-                DateTime deadline = DateTime(int.parse(yearController.text),int.parse(monthController.text), int.parse(dayController.text), int.parse(hourController.text), int.parse(minuteController.text));
+                print(yearController.text);
+                print(monthController.text);
+                print(dayController.text);
+                print(hourController.text);
+                print(minuteController.text);
+                DateTime deadline = DateTime(int.parse(yearController.text),int.parse(monthController.text.toString()), int.parse(dayController.text.toString()), int.parse(hourController.text.toString()), int.parse(minuteController.text.toString()));
               if (DateTime.now().isBefore(deadline)){
                 //using the database's count, new entries will never write over other entries
-                writeDeadline(int.parse(databaseReference.count().toString()), deadline, nameController.text);
+                writeDeadline(deadline, nameController.text);
               }
               else{
                 print('deadline must be in the future');
@@ -193,30 +195,85 @@ class _addDeadlinesState extends State<addDeadlines> {
       )
     );
   }
-  void writeDeadline(int doc, DateTime time, String name){
-    databaseReference.doc(doc.toString()).set({"Time": time.toString(), "Name" : name});
+  void writeDeadline(DateTime time, String name){
+    final data = {"date" : time.toString(), "name": name};
+    databaseReference.add(data);
   }
 
 }
 
-class deadLines{
-
-
-
-}
 
 class DeadlinesList extends StatefulWidget {
   @override
   _DeadlinesListState createState() => _DeadlinesListState();
+
 }
 
 class _DeadlinesListState extends State<DeadlinesList> {
+  final databaseReference = FirebaseFirestore.instance.collection('deadlines');
+  List<String> deadlineList = [];
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    getDeadlines();
+  }
+
+  @override
+  Widget build(BuildContext context){
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Upcoming deadlines'),
-      ),
+        appBar: AppBar(
+        title: Text('upcoming deadlines: '),
+    ),
+    body: Center(
+    child:Column(children: <Widget>[
+    SizedBox(height: 30),
+            ListView.builder(
+              shrinkWrap: true,
+              padding: EdgeInsets.all(16.0),
+              itemCount: deadlineList.length,
+              itemBuilder: (BuildContext context, int index) {
+                return Card(
+                  child: Column(
+                    children: <Widget>[
+                      ListTile(
+                          trailing: Icon(Icons.delete),
+                          title: Text(deadlineList[index]),
+
+                )
+                   ]
+                   )
+                 );
+               }
+            )
+            ]
+    )
+
+    )
     );
+
+          }
+
+
+
+  Future<void> getDeadlines() async {
+    deadlineList.clear();
+    await FirebaseFirestore.instance.collection("deadlines").get().then(
+          (querySnapshot) {
+        print("Successfully completed");
+        for (var docSnapshot in querySnapshot.docs) {
+          print('${docSnapshot.id} => ${docSnapshot.data()}');
+          deadlineList.add({docSnapshot.data()}.toString());
+          build(context);
+        }
+      },
+
+      onError: (e) => print("Error completing: $e"),
+
+    );
+
   }
 }
+
+
+
+
