@@ -211,7 +211,7 @@ class DeadlinesList extends StatefulWidget {
 
 class _DeadlinesListState extends State<DeadlinesList> {
   final databaseReference = FirebaseFirestore.instance.collection('deadlines');
-  List<String> deadlineList = [];
+  List<Deadline> deadlineList = [];
   @override
   void initState() {
     getDeadlines();
@@ -224,45 +224,39 @@ class _DeadlinesListState extends State<DeadlinesList> {
         appBar: AppBar(
         title: Text('upcoming deadlines: '),
     ),
-    body: Center(
-    child:Column(children: <Widget>[
-    SizedBox(height: 30),
+    body:
             ListView.builder(
+
               shrinkWrap: true,
-              padding: EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(8.0),
               itemCount: deadlineList.length,
               itemBuilder: (BuildContext context, int index) {
                 return Card(
-                  child: Column(
+                    child: Column(
                     children: <Widget>[
-                      ListTile(
-                          trailing: Icon(Icons.delete),
-                          title: Text(deadlineList[index]),
+                    ListTile(
 
+                title: Text(deadlineList[index].name),
+                subtitle: Text(deadlineList[index].date),
+
+                    )
+                ]
                 )
-                   ]
-                   )
-                 );
-               }
+                );
+              }
             )
-            ]
-    )
 
-    )
-    );
+                   );
 
-          }
-
+               }
 
 
   Future<void> getDeadlines() async {
     deadlineList.clear();
     await FirebaseFirestore.instance.collection("deadlines").get().then(
           (querySnapshot) {
-        print("Successfully completed");
         for (var docSnapshot in querySnapshot.docs) {
-          print('${docSnapshot.id} => ${docSnapshot.data()}');
-          deadlineList.add({docSnapshot.data()}.toString());
+          deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString()));
 
         }
       },
@@ -275,7 +269,12 @@ class _DeadlinesListState extends State<DeadlinesList> {
     });
   }
 }
+class Deadline{
+  String name;
+  String date;
 
+Deadline(this.name,this.date);
+}
 
 
 
