@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class Alarm {
   int hour;
   int minutes;
@@ -5,9 +7,12 @@ class Alarm {
   Alarm(this.hour, this.minutes,);
 }
 
-List<Alarm> alarms = [];
+List<String> alarms = [];
+CollectionReference databaseReference = FirebaseFirestore.instance.collection('Alarms');
 
 void addAlarm(int hour, int minutes) {
-  final newAlarm = Alarm(hour, minutes);
-  alarms.add(newAlarm);
+  databaseReference.add({
+    'hour': hour.toString(),
+    'minute': minutes.toString(),
+  });
 }
