@@ -94,6 +94,7 @@ class _addTaskState extends State<addTask> {
                   )
                 ],
               ),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
