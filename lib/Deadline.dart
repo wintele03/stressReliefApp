@@ -211,7 +211,7 @@ class DeadlinesList extends StatefulWidget {
 
 class _DeadlinesListState extends State<DeadlinesList> {
   final databaseReference = FirebaseFirestore.instance.collection('deadlines');
-  List<String> deadlineList = [];
+  List<Deadline> deadlineList = [];
   @override
   void initState() {
     getDeadlines();
@@ -236,8 +236,8 @@ class _DeadlinesListState extends State<DeadlinesList> {
                     children: <Widget>[
                     ListTile(
 
-                    trailing: Icon(Icons.delete),
-                       title: Text(deadlineList[index]),
+                title: Text(deadlineList[index].name),
+                subtitle: Text(deadlineList[index].date),
 
                     )
                 ]
@@ -255,10 +255,8 @@ class _DeadlinesListState extends State<DeadlinesList> {
     deadlineList.clear();
     await FirebaseFirestore.instance.collection("deadlines").get().then(
           (querySnapshot) {
-        print("Successfully completed");
         for (var docSnapshot in querySnapshot.docs) {
-          print('${docSnapshot.id} => ${docSnapshot.data()}');
-          deadlineList.add({docSnapshot.data()}.toString());
+          deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString()));
 
         }
       },
@@ -271,7 +269,12 @@ class _DeadlinesListState extends State<DeadlinesList> {
     });
   }
 }
+class Deadline{
+  String name;
+  String date;
 
+Deadline(this.name,this.date);
+}
 
 
 
