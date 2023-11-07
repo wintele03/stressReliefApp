@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "567632410419",
+    "project_id": "teamw-47138",
+    "storage_bucket": "teamw-47138.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:567632410419:android:5a632829e40d946fbc7046",
+        "android_client_info": {
+          "package_name": "com.teamW.stressFree"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrLWqe3ueGRaj9dVvaMZSdU3jQADn0ehM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

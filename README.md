@@ -17,7 +17,7 @@ TODO: add more description
 ## Authors
  - Carter E 
  - Jared M 
- - Kaitlyn D, 
+ - Kaitlyn D
  - Lily W 
  - Star F
 
