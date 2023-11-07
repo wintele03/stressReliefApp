@@ -7,6 +7,9 @@ class MyJournalPage extends StatefulWidget {
   MyJournalPageState createState() => MyJournalPageState();
 }
 
+List<JournalEntry> journalEntries = [];
+List<Widget> textEntries = [];
+
 class MyJournalPageState extends State<MyJournalPage> {
 
   TextEditingController getText = TextEditingController();
@@ -32,10 +35,15 @@ class MyJournalPageState extends State<MyJournalPage> {
                   ),
                   child: Text('Submit Entry'),
                   onPressed: () {
-                    JournalEntry j = new JournalEntry(DateTime.now(), getText.text);
-                    addJournal(j);
-                    print("yes");
+                    addEntry(getText.text);
                   }
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: textEntries,
+                    )
+                  )
                 )
               ]
           )
@@ -44,9 +52,16 @@ class MyJournalPageState extends State<MyJournalPage> {
     );
   }
 
-  late List <JournalEntry> _journals;
-
-  void addJournal(JournalEntry j) {
-    _journals.add(j);
+  addEntry(String message) {
+    setState(() {
+      JournalEntry j = new JournalEntry(DateTime.now(), message);
+      journalEntries.add(j);
+      String text = j.getEntryDate().toString() + ": " + j.getEntryText();
+      Text entry = Text(
+        text,
+        style: TextStyle(fontSize: 25)
+      );
+      textEntries.add(entry);
+    });
   }
 }
