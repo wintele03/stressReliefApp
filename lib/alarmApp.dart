@@ -16,9 +16,7 @@ class _AlarmApp extends State<AlarmApp> {
   Widget build(BuildContext context) {
     const title = 'All Alarms';
 
-    return MaterialApp(
-      title: (title),
-      home: Scaffold(
+      return Scaffold(
         appBar: AppBar(
           title: const Text(title),
           centerTitle: true,
@@ -54,8 +52,7 @@ class _AlarmApp extends State<AlarmApp> {
           },
           child: const Icon(Icons.add),
         ),
-      ),
-    );
+      );
   }
 
   Future<void> getAlarms() async {
