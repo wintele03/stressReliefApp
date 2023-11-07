@@ -2,7 +2,7 @@ import 'dart:core';
 
 import 'package:flutter/material.dart';
 import 'alarmApp.dart';
-
+import 'Deadline.dart';
 
 class Home extends StatelessWidget {
   @override
@@ -33,7 +33,19 @@ class Home extends StatelessWidget {
                             return AlarmApp();
                           }));
                         },
-                      )
+                      ),
+        ElevatedButton(
+    style: ElevatedButton.styleFrom(
+    primary: Colors.green
+    ),
+    child: Text('Deadlines'),
+    onPressed: () {
+      Navigator.of(context).push(
+          MaterialPageRoute(builder: (BuildContext context) {
+            return Deadlines();
+          }));
+    }
+    )
                     ],
                   )
               ),
