@@ -1,15 +1,14 @@
 import 'dart:core';
 
-import 'package:flutter/material.dart';
-import 'package:english_words/english_words.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
-import 'dart:math';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
+import 'package:flutter/material.dart';
+import 'homePage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(Home());
 }
 
@@ -67,3 +66,4 @@ class Home extends StatelessWidget {
             );
           }
         }
+}
