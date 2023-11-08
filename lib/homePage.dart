@@ -1,4 +1,6 @@
 import 'dart:core';
+import 'package:firstapp/journalApp.dart';
+
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +70,18 @@ class Home extends StatelessWidget {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
                                 return ToDoList();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('journal'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return MyJournalPage();
                               }));
                         },
                       )
