@@ -34,18 +34,18 @@ class Home extends StatelessWidget {
                           }));
                         },
                       ),
-        ElevatedButton(
-    style: ElevatedButton.styleFrom(
-    primary: Colors.green
-    ),
-    child: Text('Deadlines'),
-    onPressed: () {
-      Navigator.of(context).push(
-          MaterialPageRoute(builder: (BuildContext context) {
-            return Deadlines();
-          }));
-    }
-    )
+                     ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                      primary: Colors.green
+                     ),
+                     child: Text('Deadlines'),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (BuildContext context) {
+                            return Deadlines();
+                          }));
+                      }
+                     )
                     ],
                   )
               ),
