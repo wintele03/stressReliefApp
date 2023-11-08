@@ -1,6 +1,8 @@
 import 'dart:core';
+import 'package:firstapp/journalApp.dart';
 
-import 'package:firstapp/moodTracker.dart';
+import 'HomeworkAssignments.dart';
+import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'alarmApp.dart';
 import 'Deadline.dart';
@@ -22,7 +24,7 @@ class Home extends StatelessWidget {
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue), textScaleFactor: 4,)
+                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
                         ,),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
@@ -37,7 +39,7 @@ class Home extends StatelessWidget {
                       ),
                      ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                      primary: Colors.blue
+                      primary: Colors.green
                      ),
                      child: Text('Deadlines'),
                       onPressed: () {
@@ -48,16 +50,40 @@ class Home extends StatelessWidget {
                       }
                      ),
                       ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              primary: Colors.blue
-                          ),
-                          child: Text('Moods'),
-                          onPressed: () {
-                            Navigator.of(context).push(
-                                MaterialPageRoute(builder: (BuildContext context) {
-                                  return MoodTracker();
-                                }));
-                          }
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('Homework Assignments'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return HomeworkAssignments();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('To-Do List'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return ToDoList();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('Journal'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return MyJournalPage();
+                              }));
+                        },
                       )
                     ],
                   )
