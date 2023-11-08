@@ -1,5 +1,6 @@
 import 'dart:core';
-
+import 'HomeworkAssignments.dart';
+import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'alarmApp.dart';
 import 'Deadline.dart';
@@ -45,7 +46,31 @@ class Home extends StatelessWidget {
                             return Deadlines();
                           }));
                       }
-                     )
+                     ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('Homework Assignments'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return HomeworkAssignments();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('To-Do List'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return ToDoList();
+                              }));
+                        },
+                      )
                     ],
                   )
               ),
