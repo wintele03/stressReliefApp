@@ -24,7 +24,7 @@ class Home extends StatelessWidget {
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue), textScaleFactor: 4,)
                         ,),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
@@ -39,7 +39,7 @@ class Home extends StatelessWidget {
                       ),
                      ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                      primary: Colors.green
+                      primary: Colors.blue
                      ),
                      child: Text('Deadlines'),
                       onPressed: () {
