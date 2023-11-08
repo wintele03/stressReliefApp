@@ -77,7 +77,7 @@ class Home extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                             primary: Colors.blue
                         ),
-                        child: Text('journal'),
+                        child: Text('Journal'),
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
