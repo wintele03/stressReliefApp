@@ -1,10 +1,7 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-<<<<<<< HEAD
-=======
 import 'package:firebase_core/firebase_core.dart';
 //import 'package:firebase_database/firebase_database.dart';
->>>>>>> 63ac86a9f3dd7bac8f45cc0371f72a5e0c246872
 import 'package:flutter/cupertino.dart';
 
 class ToDoList extends StatefulWidget {
