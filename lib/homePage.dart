@@ -1,7 +1,8 @@
 import 'dart:core';
 
+import 'package:firstapp/Youtube%20Videos/youtubeVideoApp.dart';
 import 'package:flutter/material.dart';
-import 'alarmApp.dart';
+import 'Alarm System/alarmApp.dart';
 import 'Deadline.dart';
 
 class Home extends StatelessWidget {
@@ -34,9 +35,20 @@ class Home extends StatelessWidget {
                           }));
                         },
                       ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red
+                        ),
+                        child: Text('Youtube Videos'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                            return YoutubeVideoApp();
+                          }));
+                        },
+                      ),
         ElevatedButton(
     style: ElevatedButton.styleFrom(
-    primary: Colors.green
+    backgroundColor: Colors.green
     ),
     child: Text('Deadlines'),
     onPressed: () {
