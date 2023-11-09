@@ -1,5 +1,5 @@
 import 'package:firstapp/journalEntry.dart';
-//import 'package:firstapp/subjectLine.dart';
+import 'package:firstapp/subjectLine.dart';
 import 'package:flutter/material.dart';
 
 class MyJournalPage extends StatefulWidget {
@@ -7,12 +7,14 @@ class MyJournalPage extends StatefulWidget {
   MyJournalPageState createState() => MyJournalPageState();
 }
 
+List<Subject> subjects = [];
 List<JournalEntry> journalEntries = [];
 List<Widget> textEntries = [];
 
 class MyJournalPageState extends State<MyJournalPage> {
 
   TextEditingController getText = TextEditingController();
+  TextEditingController getSubject = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +31,17 @@ class MyJournalPageState extends State<MyJournalPage> {
                   controller: getText,
                   keyboardType: TextInputType.multiline,
                 ),
+                TextField(
+                  controller: getSubject,
+                  keyboardType: TextInputType.text
+                ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.cyan
                   ),
                   child: Text('Submit Entry'),
                   onPressed: () {
-                    addEntry(getText.text);
+                    addEntry(getSubject.text, getText.text);
                   }
                 ),
                 Expanded(
@@ -52,10 +58,12 @@ class MyJournalPageState extends State<MyJournalPage> {
     );
   }
 
-  addEntry(String message) {
+  addEntry(String subject, String message) {
     setState(() {
-      JournalEntry j = new JournalEntry(DateTime.now(), message);
+      Subject s = new Subject(subject);
+      JournalEntry j = new JournalEntry(DateTime.now(), s, message);
       journalEntries.add(j);
+      subjects.add(s);
       String text = j.getEntryDate().toString() + ": " + j.getEntryText();
       Text entry = Text(
         text,
