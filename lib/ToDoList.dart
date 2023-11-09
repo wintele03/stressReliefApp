@@ -1,9 +1,6 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/cupertino.dart';
-import 'dart:math';
 
 class ToDoList extends StatefulWidget {
   @override  _ToDoListState createState() => _ToDoListState();
@@ -49,8 +46,6 @@ class addTask extends StatefulWidget {
 
 class _addTaskState extends State<addTask> {
   TextEditingController nameController = TextEditingController();
-  TextEditingController hourController = TextEditingController();
-  TextEditingController minuteController = TextEditingController();
   TextEditingController monthController = TextEditingController();
   TextEditingController dayController = TextEditingController();
   TextEditingController yearController = TextEditingController();
@@ -59,7 +54,7 @@ class _addTaskState extends State<addTask> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('Add Task'),
+          title: Text('To-Do List: Add a Task'),
         ),
 
         body: Center(
@@ -69,37 +64,26 @@ class _addTaskState extends State<addTask> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Time: (hour, minute)'
+                      'Title of Task: '
                   ),
                   Container(
                     height: 40,
                     width: 60,
                     child: Center(
                       child: TextField(
-                        controller: hourController,
-                        keyboardType: TextInputType.datetime,
+                        controller: nameController,
+                        keyboardType: TextInputType.name,
                       ),
                     ),
                   ),
                   SizedBox(width: 20),
-                  Container(
-                      height: 40,
-                      width: 60,
-                      child: Center(
-                        child: TextField(
-                          controller: minuteController,
-                          keyboardType: TextInputType.datetime,
-                        ),
-                      )
-                  )
                 ],
               ),
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date: (month, day, year)'
+                      'Date (MM/DD/YYYY): '
                   ),
                   Container(
                     height: 40,
@@ -136,25 +120,6 @@ class _addTaskState extends State<addTask> {
                 ],
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                      'Title of Task: '
-                  ),
-                  Container(
-                    height: 40,
-                    width: 60,
-                    child: Center(
-                      child: TextField(
-                        controller: nameController,
-                        keyboardType: TextInputType.name,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 20),
-                ],
-              ),
-              Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
@@ -163,8 +128,6 @@ class _addTaskState extends State<addTask> {
                       ),
                       child: Text('Add Task to To-Do List'),
                       onPressed: () {
-                        print(hourController.text);
-                        print(minuteController.text);
                         print(monthController.text);
                         print(dayController.text);
                         print(yearController.text);

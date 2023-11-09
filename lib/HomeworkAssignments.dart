@@ -69,7 +69,26 @@ class _addHomeworkState extends State<addHomework> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Time: (hour, minute)'
+                      'Title of Homework Assignment: '
+                  ),
+                  Container(
+                    height: 40,
+                    width: 60,
+                    child: Center(
+                      child: TextField(
+                        controller: nameController,
+                        keyboardType: TextInputType.name,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 20),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                      'Time (00:00): '
                   ),
                   Container(
                     height: 40,
@@ -98,7 +117,7 @@ class _addHomeworkState extends State<addHomework> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date: (month, day, year)'
+                      'Date (MM/DD/YYYY): '
                   ),
                   Container(
                     height: 40,
@@ -132,25 +151,6 @@ class _addHomeworkState extends State<addHomework> {
                         ),
                       )
                   )
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                      'Title of Homework Assignment: '
-                  ),
-                  Container(
-                    height: 40,
-                    width: 60,
-                    child: Center(
-                      child: TextField(
-                        controller: nameController,
-                        keyboardType: TextInputType.name,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 20),
                 ],
               ),
               Row(
