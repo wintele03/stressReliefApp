@@ -1,8 +1,7 @@
 import 'dart:core';
 
 import 'package:firebase_core/firebase_core.dart';
-import 'HomeworkAssignments.dart';
-import 'ToDoList.dart';
+
 import 'package:flutter/material.dart';
 import 'homePage.dart';
 
@@ -11,6 +10,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   runApp(Home());
 }
+<<<<<<< HEAD
 
 class Home extends StatelessWidget {
   @override
@@ -67,3 +67,5 @@ class Home extends StatelessWidget {
           }
         }
 }
+=======
+>>>>>>> 63ac86a9f3dd7bac8f45cc0371f72a5e0c246872

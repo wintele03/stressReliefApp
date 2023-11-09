@@ -1,8 +1,12 @@
 import 'dart:core';
+import 'package:firstapp/journalApp.dart';
 
+import 'Alarm System/alarmApp.dart';
+import 'HomeworkAssignments.dart';
+import 'ToDoList.dart';
 import 'package:flutter/material.dart';
-import 'alarmApp.dart';
 import 'Deadline.dart';
+import 'Youtube Videos/youtubeVideoApp.dart';
 
 class Home extends StatelessWidget {
   @override
@@ -34,18 +38,65 @@ class Home extends StatelessWidget {
                           }));
                         },
                       ),
-                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                      primary: Colors.green
-                     ),
-                     child: Text('Deadlines'),
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(builder: (BuildContext context) {
-                            return Deadlines();
+                      ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blue
+                          ),
+                          child: Text('Deadlines'),
+                          onPressed: () {
+                            Navigator.of(context).push(
+                                MaterialPageRoute(builder: (BuildContext context) {
+                                  return Deadlines();
+                                }));
+                          }
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue
+                        ),
+                        child: Text('Homework Assignments'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return HomeworkAssignments();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue
+                        ),
+                        child: Text('To-Do List'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return ToDoList();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue
+                        ),
+                        child: Text('Journal'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return MyJournalPage();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue
+                        ),
+                        child: Text('Youtube Videos'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                            return YoutubeVideoApp();
                           }));
-                      }
-                     )
+                        },
+                      ),
                     ],
                   )
               ),

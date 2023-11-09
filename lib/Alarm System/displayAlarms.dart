@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firstapp/alarmLogic.dart';
+import 'package:firstapp/Alarm%20System/alarmLogic.dart';
 import 'package:flutter/material.dart';
 
 class DisplayAlarms extends StatefulWidget {
