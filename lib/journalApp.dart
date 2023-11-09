@@ -1,6 +1,7 @@
-import 'package:firstapp/journalEntry.dart';
-import 'package:firstapp/subjectLine.dart';
+import 'package:firstapp/Journal%20Entries/journalEntry.dart';
+import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class MyJournalPage extends StatefulWidget {
   @override
@@ -64,9 +65,8 @@ class MyJournalPageState extends State<MyJournalPage> {
       JournalEntry j = new JournalEntry(DateTime.now(), s, message);
       journalEntries.add(j);
       subjects.add(s);
-      String text = j.getEntryDate().toString() + ": " + j.getEntryText();
       Text entry = Text(
-        text,
+        j.toString(),
         style: TextStyle(fontSize: 25)
       );
       textEntries.add(entry);

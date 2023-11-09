@@ -1,4 +1,4 @@
-import 'package:firstapp/subjectLine.dart';
+import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 
 //TODO: look into: https://pub.dev/packages/scribble
 
@@ -79,5 +79,14 @@ class JournalEntry {
   */
   void setEntryText(String entryText) {
     this._entryText = entryText;
+  }
+
+  /* toString
+
+  returns the journal entry as a String in the format (entryDate : entrySubject : entryText)
+  @param returns the string in the format above
+   */
+  String toString() {
+    return (this._entryDate.toString()+ ":" + this._entrySubject.getSubject() + ":" + this.getEntryText());
   }
 }
