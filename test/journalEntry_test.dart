@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:firstapp/Journal%20Entries/subjectLine.dart';
-import 'package:firstapp/journalEntry.dart';
+import 'package:firstapp/Journal%20Entries/journalEntry.dart';
 
 
 void main() {

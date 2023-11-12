@@ -13,7 +13,7 @@ List<JournalEntry> journalEntries = [];
 List<Widget> textEntries = [];
 
 class MyJournalPageState extends State<MyJournalPage> {
-
+  final databaseReference = FirebaseFirestore.instance.collection("JournalEntries");
   TextEditingController getText = TextEditingController();
   TextEditingController getSubject = TextEditingController();
 
@@ -29,12 +29,12 @@ class MyJournalPageState extends State<MyJournalPage> {
           child: Column(
               children: <Widget>[
                 TextField(
-                  controller: getText,
-                  keyboardType: TextInputType.multiline,
-                ),
-                TextField(
                   controller: getSubject,
                   keyboardType: TextInputType.text
+                ),
+                TextField(
+                  controller: getText,
+                  keyboardType: TextInputType.multiline,
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -45,17 +45,10 @@ class MyJournalPageState extends State<MyJournalPage> {
                     addEntry(getSubject.text, getText.text);
                   }
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: textEntries,
-                    )
-                  )
-                )
-              ]
-          )
-        )
-      )
+              ],
+           ),
+          ),
+        ),
     );
   }
 
@@ -65,11 +58,16 @@ class MyJournalPageState extends State<MyJournalPage> {
       JournalEntry j = new JournalEntry(DateTime.now(), s, message);
       journalEntries.add(j);
       subjects.add(s);
+      addToDatabase(j);
       Text entry = Text(
         j.toString(),
         style: TextStyle(fontSize: 25)
       );
       textEntries.add(entry);
     });
+  }
+
+  addToDatabase(JournalEntry j) {
+    //databaseReference.add().set();
   }
 }
