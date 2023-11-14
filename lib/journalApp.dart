@@ -1,26 +1,17 @@
-import 'package:firstapp/Journal%20Entries/journalEntry.dart';
-import 'package:firstapp/Journal%20Entries/subjectLine.dart';
+import 'package:firstapp/addJournal.dart';
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
-class MyJournalPage extends StatefulWidget {
+
+class MyJournalApp extends StatefulWidget {
   @override
-  MyJournalPageState createState() => MyJournalPageState();
+  _MyJournalAppState createState() => _MyJournalAppState();
 }
 
-List<Subject> subjects = [];
-List<JournalEntry> journalEntries = [];
-List<Widget> textEntries = [];
-
-class MyJournalPageState extends State<MyJournalPage> {
-  final databaseReference = FirebaseFirestore.instance.collection("JournalEntries");
-  TextEditingController getText = TextEditingController();
-  TextEditingController getSubject = TextEditingController();
+class _MyJournalAppState extends State<MyJournalApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold (
+    return Scaffold(
         appBar: AppBar(
           title: Text('MyJournalApp'),
           centerTitle: true,
@@ -28,47 +19,39 @@ class MyJournalPageState extends State<MyJournalPage> {
         body: Center(
           child: Column(
               children: <Widget>[
-                TextField(
-                  controller: getSubject,
-                  keyboardType: TextInputType.text
-                ),
-                TextField(
-                  controller: getText,
-                  keyboardType: TextInputType.multiline,
-                ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.cyan
                   ),
-                  child: Text('Submit Entry'),
+
+                  child: Text('Add Journal Entry'),
+
                   onPressed: () {
-                    addEntry(getSubject.text, getText.text);
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (BuildContext context) {
+                          return MyJournalPage();
+                        }));
                   }
                 ),
+
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.cyan
+                ),
+
+                child: Text('Add Journal Entry'),
+
+                onPressed: () {
+                  /*Navigator.of(context).push(MaterialPageRoute(
+                  builder: (BuildContext context) {
+                    return MyJournalEntries();
+                  }));*/
+                }
+
+                ),
               ],
-           ),
-          ),
-        ),
-    );
+          )
+        )
+      );
+    }
   }
-
-  addEntry(String subject, String message) {
-    setState(() {
-      Subject s = new Subject(subject);
-      JournalEntry j = new JournalEntry(DateTime.now(), s, message);
-      journalEntries.add(j);
-      subjects.add(s);
-      addToDatabase(j);
-    });
-  }
-
-  addToDatabase(JournalEntry j) {
-    final data = ({
-      'Date': j.getEntryDate().toString(),
-      'Subject': j.getEntrySubject().getSubject(),
-      'Text': j.getEntryText()
-    });
-
-    databaseReference.add(data);
-  }
-}
