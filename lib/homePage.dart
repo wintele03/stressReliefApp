@@ -1,5 +1,6 @@
 import 'dart:core';
 
+import 'package:firstapp/Youtube%20Videos/youtubeMenuScreen.dart';
 import 'package:firstapp/Youtube%20Videos/youtubeVideoApp.dart';
 import 'package:flutter/material.dart';
 import 'Alarm System/alarmApp.dart';
@@ -42,7 +43,7 @@ class Home extends StatelessWidget {
                         child: Text('Youtube Videos'),
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                            return YoutubeVideoApp();
+                            return YoutubeMenuScreen();
                           }));
                         },
                       ),
