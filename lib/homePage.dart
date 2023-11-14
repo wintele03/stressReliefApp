@@ -1,6 +1,8 @@
 import 'dart:core';
+import 'dart:js';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:firstapp/main.dart';
 import 'package:flutter/material.dart';
 import 'alarmApp.dart';
 import 'Deadline.dart';
@@ -10,8 +12,6 @@ import 'package:firstapp/journalApp.dart';
 import 'Alarm System/alarmApp.dart';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
-import 'package:flutter/material.dart';
-import 'Deadline.dart';
 import 'Youtube Videos/youtubeVideoApp.dart';
 import 'NotificationService.dart';
 
@@ -129,7 +129,7 @@ class Home extends StatelessWidget {
   @override
   void initState() {
     LocalNotificationService.initialize();
-
+    LocalNotificationService.messageListener(context as BuildContext);
     FirebaseMessaging.instance.getInitialMessage().then((message) {});
     FirebaseMessaging.onMessage.listen((message) {
       if (message.notification != null) {
@@ -138,6 +138,19 @@ class Home extends StatelessWidget {
     });
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       print("on message opened app");
+    });
+    FirebaseMessaging.onBackgroundMessage(backgroundHandler);
+    FirebaseMessaging.instance.getInitialMessage().then((message) {
+      print("Initial Message ${message.toString()}");
+    });
+    FirebaseMessaging.onMessageOpenedApp.listen((event) {
+      print("Message on App opened ${event.toString()}");
+    });
+    FirebaseMessaging.onMessage.listen((event) {
+      print("Message when it is termination mode ${event.toString()}");
+      if (event.notification != null) {
+        LocalNotificationService.display(event);
+      }
     });
   }
 }
