@@ -59,15 +59,16 @@ class MyJournalPageState extends State<MyJournalPage> {
       journalEntries.add(j);
       subjects.add(s);
       addToDatabase(j);
-      Text entry = Text(
-        j.toString(),
-        style: TextStyle(fontSize: 25)
-      );
-      textEntries.add(entry);
     });
   }
 
   addToDatabase(JournalEntry j) {
-    //databaseReference.add().set();
+    final data = ({
+      'Date': j.getEntryDate().toString(),
+      'Subject': j.getEntrySubject().getSubject(),
+      'Text': j.getEntryText()
+    });
+
+    databaseReference.add(data);
   }
 }
