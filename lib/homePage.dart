@@ -1,14 +1,9 @@
 import 'dart:core';
-import 'dart:js';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firstapp/main.dart';
 import 'package:flutter/material.dart';
-import 'alarmApp.dart';
 import 'Deadline.dart';
-
 import 'package:firstapp/journalApp.dart';
-
 import 'Alarm System/alarmApp.dart';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
@@ -16,6 +11,26 @@ import 'Youtube Videos/youtubeVideoApp.dart';
 import 'NotificationService.dart';
 
 class Home extends StatelessWidget {
+
+  void initState() {
+    LocalNotificationService.initialize();
+    BuildContext? context;
+    LocalNotificationService.messageListener(context!);
+    FirebaseMessaging.onBackgroundMessage(backgroundHandler);
+    FirebaseMessaging.instance.getInitialMessage().then((message){
+      print("Initial Message ${message.toString()}");
+    });
+    FirebaseMessaging.onMessageOpenedApp.listen((event) {
+      print("Message on App opened ${event.toString()}");
+    });
+    FirebaseMessaging.onMessage.listen((event) {
+      print("Message when it is in termination mode ${event.toString()}");
+      if (event.notification != null) {
+        LocalNotificationService.display(event);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -125,32 +140,5 @@ class Home extends StatelessWidget {
             )
         )
     );
-  }
-  @override
-  void initState() {
-    LocalNotificationService.initialize();
-    LocalNotificationService.messageListener(context as BuildContext);
-    FirebaseMessaging.instance.getInitialMessage().then((message) {});
-    FirebaseMessaging.onMessage.listen((message) {
-      if (message.notification != null) {
-        LocalNotificationService.display(message);
-      }
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      print("on message opened app");
-    });
-    FirebaseMessaging.onBackgroundMessage(backgroundHandler);
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      print("Initial Message ${message.toString()}");
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen((event) {
-      print("Message on App opened ${event.toString()}");
-    });
-    FirebaseMessaging.onMessage.listen((event) {
-      print("Message when it is termination mode ${event.toString()}");
-      if (event.notification != null) {
-        LocalNotificationService.display(event);
-      }
-    });
   }
 }
