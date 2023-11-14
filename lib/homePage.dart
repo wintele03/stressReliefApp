@@ -1,5 +1,6 @@
 import 'dart:core';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'alarmApp.dart';
 import 'Deadline.dart';
@@ -12,6 +13,7 @@ import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'Deadline.dart';
 import 'Youtube Videos/youtubeVideoApp.dart';
+import 'NotificationService.dart';
 
 class Home extends StatelessWidget {
   @override
@@ -55,7 +57,7 @@ class Home extends StatelessWidget {
             return Deadlines();
           }));
     }
-    )
+    ),
 
                       ElevatedButton(
                           style: ElevatedButton.styleFrom(
@@ -123,5 +125,19 @@ class Home extends StatelessWidget {
             )
         )
     );
+  }
+  @override
+  void initState() {
+    LocalNotificationService.initialize();
+
+    FirebaseMessaging.instance.getInitialMessage().then((message) {});
+    FirebaseMessaging.onMessage.listen((message) {
+      if (message.notification != null) {
+        LocalNotificationService.display(message);
+      }
+    });
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      print("on message opened app");
+    });
   }
 }
