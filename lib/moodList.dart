@@ -2,6 +2,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import 'MoodLog.dart';
 
 class MoodsList extends StatefulWidget {
   @override
@@ -10,11 +11,11 @@ class MoodsList extends StatefulWidget {
 }
 
 class _MoodsListState extends State<MoodsList> {
-  final databaseReference = FirebaseFirestore.instance.collection('deadlines');
-  List<Deadline> deadlineList = [];
+  final databaseReference = FirebaseFirestore.instance.collection('moods');
+  List<moodLog> moodList = [];
   @override
   void initState() {
-    getDeadlines();
+    getMoodLogs();
   }
 
   @override
@@ -22,23 +23,21 @@ class _MoodsListState extends State<MoodsList> {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text('upcoming deadlines: '),
+          title: Text('previous mood logs: '),
         ),
         body:
         ListView.builder(
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
-            itemCount: deadlineList.length,
+            itemCount: moodList.length,
             itemBuilder: (BuildContext context, int index) {
               return Card(
                   child: Column(
                       children: <Widget>[
                         ListTile(
-
-                          title: Text(deadlineList[index].name),
-                          subtitle: Text(deadlineList[index].date),
-
+                          title: Text(moodList[index].mood + "\n" + "\n" +moodList[index].date +"\n"),
+                          subtitle: Text(moodList[index].activity + "\n" + "\n" +moodList[index].description),
                         )
                       ]
                   )
@@ -49,14 +48,14 @@ class _MoodsListState extends State<MoodsList> {
     );
 
   }
+//4894608
 
-
-  Future<void> getDeadlines() async {
-    deadlineList.clear();
-    await FirebaseFirestore.instance.collection("deadlines").get().then(
+  Future<void> getMoodLogs() async {
+    moodList.clear();
+    await FirebaseFirestore.instance.collection("moods").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString()));
+          moodList.add(moodLog(docSnapshot.get('description').toString(), docSnapshot.get('date').toString(), docSnapshot.get('mood').toString(), docSnapshot.get('activity').toString()));
 
         }
       },
@@ -68,10 +67,6 @@ class _MoodsListState extends State<MoodsList> {
 
     });
   }
-}
-class Deadline{
-  String name;
-  String date;
 
-  Deadline(this.name,this.date);
 }
+

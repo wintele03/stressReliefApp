@@ -1,5 +1,6 @@
 import 'dart:core';
 import 'package:firstapp/journalApp.dart';
+import 'package:firstapp/moodTracker.dart';
 
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
@@ -82,6 +83,18 @@ class Home extends StatelessWidget {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
                                 return MyJournalPage();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            primary: Colors.blue
+                        ),
+                        child: Text('Moods'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return MoodTracker();
                               }));
                         },
                       )

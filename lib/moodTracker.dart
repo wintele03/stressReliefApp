@@ -27,7 +27,7 @@ class _MoodTrackerState extends State<MoodTracker> {
                 ,),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    primary: Colors.blue
                 ),
                 child: Text('add moods'),
                 onPressed: () {
@@ -38,7 +38,7 @@ class _MoodTrackerState extends State<MoodTracker> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    primary: Colors.blue
                 ),
                 child: Text('see moods'),
                 onPressed: () {
@@ -49,7 +49,7 @@ class _MoodTrackerState extends State<MoodTracker> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    primary: Colors.blue
                 ),
                 child: Text('moods graph'),
                 onPressed: () {
