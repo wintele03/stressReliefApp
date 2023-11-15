@@ -2,7 +2,6 @@ import 'package:firstapp/Journal%20Entries/journalEntry.dart';
 import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-
 import 'journalApp.dart';
 
 class MyJournalPage extends StatefulWidget {

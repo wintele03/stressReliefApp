@@ -1,8 +1,8 @@
 import 'package:firstapp/Journal%20Entries/journalEntry.dart';
 import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firstapp/journalApp.dart';
 import 'package:flutter/material.dart';
+import 'displayJournal.dart';
 
 class JournalList extends StatefulWidget {
   @override
@@ -15,6 +15,7 @@ class _JournalListState extends State<JournalList> {
   List<JournalEntry> entryList = [];
   @override
   void initState() {
+    super.initState();
     getJournalEntries();
   }
 
@@ -49,7 +50,7 @@ class _JournalListState extends State<JournalList> {
                             onPressed: () {
                               Navigator.of(context).push(MaterialPageRoute(
                                   builder: (BuildContext context) {
-                                    return MyJournalApp();
+                                    return DisplayJournal();
                                   }));
                             }
                         ),
@@ -68,17 +69,12 @@ class _JournalListState extends State<JournalList> {
     entryList.clear();
     await FirebaseFirestore.instance.collection("JournalEntries").get().then(
           (querySnapshot) {
-        for (var docSnapshot in querySnapshot.docs) {
+        for (var docSnapshot in querySnapshot.docs)
           entryList.add(JournalEntry(DateTime.parse(docSnapshot.get('Date')), Subject(docSnapshot.get('Subject')), docSnapshot.get('Text')));
-
-        }
       },
-
       onError: (e) => print("Error completing: $e"),
-
     );
     setState(() {
-
     });
   }
 }
