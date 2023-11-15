@@ -3,6 +3,8 @@ import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import 'journalApp.dart';
+
 class MyJournalPage extends StatefulWidget {
   @override
   _MyJournalPageState createState() => _MyJournalPageState();
@@ -25,6 +27,11 @@ class _MyJournalPageState extends State<MyJournalPage> {
       body: Center(
         child: Column(
           children: <Widget>[
+            Padding(
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child: Text("Add Journal Entry", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan), textScaleFactor: 3,),
+            ),
+
             TextField(
                 controller: getSubject,
                 keyboardType: TextInputType.text
@@ -40,6 +47,10 @@ class _MyJournalPageState extends State<MyJournalPage> {
                 child: Text('Submit Entry'),
                 onPressed: () {
                   addEntry(getSubject.text, getText.text);
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (BuildContext context) {
+                        return MyJournalApp();
+                      }));
                 }
             ),
           ],

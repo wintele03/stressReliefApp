@@ -1,6 +1,5 @@
 import 'dart:core';
 import 'package:firstapp/journalApp.dart';
-
 import 'Alarm System/alarmApp.dart';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
@@ -82,7 +81,7 @@ class Home extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
-                                return MyJournalAdd();
+                                return MyJournalApp();
                               }));
                         },
                       ),

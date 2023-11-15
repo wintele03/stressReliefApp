@@ -1,5 +1,6 @@
-import 'package:firstapp/addJournal.dart';
 import 'package:flutter/material.dart';
+import 'package:firstapp/addJournal.dart';
+import 'package:firstapp/journalList.dart';
 
 
 class MyJournalApp extends StatefulWidget {
@@ -19,12 +20,18 @@ class _MyJournalAppState extends State<MyJournalApp> {
         body: Center(
           child: Column(
               children: <Widget>[
+
+                Padding(
+                    padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+                    child: Text("Journal Entries", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan), textScaleFactor: 3,),
+                ),
+
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.cyan
                   ),
 
-                  child: Text('Add Journal Entry'),
+                  child: Text('Add Journal Entries'),
 
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(
@@ -39,13 +46,14 @@ class _MyJournalAppState extends State<MyJournalApp> {
                   backgroundColor: Colors.cyan
                 ),
 
-                child: Text('Add Journal Entry'),
+                child: Text('Past Journal Entries'),
 
                 onPressed: () {
-                  /*Navigator.of(context).push(MaterialPageRoute(
+
+                  Navigator.of(context).push(MaterialPageRoute(
                   builder: (BuildContext context) {
-                    return MyJournalEntries();
-                  }));*/
+                    return JournalList();
+                  }));
                 }
 
                 ),
