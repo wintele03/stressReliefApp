@@ -1,3 +1,4 @@
+import 'package:firstapp/Youtube%20Videos/youtubeFavoritesTab.dart';
 import 'package:firstapp/Youtube%20Videos/youtubeVideoApp.dart';
 import 'package:flutter/material.dart';
 
@@ -39,6 +40,7 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> {
               body: TabBarView(
                 children: <Widget>[
                   YoutubeVideoApp(),
+                  YoutubeFavoritesTab(),
 
                 ],
               )
@@ -48,6 +50,4 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> {
       )
     );
   }
-
-
 }
