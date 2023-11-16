@@ -28,6 +28,7 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> {
                   tabs: <Widget>[
                     Tab(icon: Icon(Icons.video_library),),
                     Tab(icon: Icon(Icons.favorite),),
+                    Tab(icon: Icon(Icons.add),),
                   ],
                   labelColor: Colors.deepPurple,
                   indicator: UnderlineTabIndicator(

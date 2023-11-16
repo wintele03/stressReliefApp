@@ -22,6 +22,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
     if (favoritesVideos.isEmpty) {
       getFavorites();
     }
+    setState(() {});
   }
 
   void getVideosInDatabase(snapshotData) {
