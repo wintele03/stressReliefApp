@@ -50,7 +50,7 @@ class _JournalListState extends State<JournalList> {
                             onPressed: () {
                               Navigator.of(context).push(MaterialPageRoute(
                                   builder: (BuildContext context) {
-                                    return DisplayJournal();
+                                    return DisplayJournal(entryList[i]);
                                   }));
                             }
                         ),
@@ -64,13 +64,18 @@ class _JournalListState extends State<JournalList> {
 
   }
 
+  JournalEntry _createJournalEntry(String date, String subject, String text) {
+    JournalEntry _j = new JournalEntry(DateTime.parse(date), Subject(subject), text);
+    return _j;
+  }
+
 
   Future<void> getJournalEntries() async {
     entryList.clear();
     await FirebaseFirestore.instance.collection("JournalEntries").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs)
-          entryList.add(JournalEntry(DateTime.parse(docSnapshot.get('Date')), Subject(docSnapshot.get('Subject')), docSnapshot.get('Text')));
+          entryList.add(_createJournalEntry((docSnapshot.get('Date')), docSnapshot.get('Subject'), docSnapshot.get('Text')));
       },
       onError: (e) => print("Error completing: $e"),
     );
