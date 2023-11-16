@@ -25,6 +25,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   }
 
   void getVideosInDatabase(snapshotData) {
+    allVideos.clear();
 
     for (var document in snapshotData) {
       var url = document['url'];

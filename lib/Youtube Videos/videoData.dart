@@ -18,6 +18,7 @@ class VideoData {
 }
 
 void getFavorites() {
+  favoritesVideos.clear();
   for (int i = 0; i < allVideos.length; ++i) {
     if (allVideos[i].iconTrueOrFalse == true) {
       favoritesVideos.add(allVideos[i]);
