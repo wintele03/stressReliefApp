@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'createAlarm.dart';
 import 'displayAlarms.dart';
 
+
 class AlarmApp extends StatefulWidget {
   @override
   _AlarmApp createState() => _AlarmApp();
@@ -41,7 +42,6 @@ class _AlarmApp extends State<AlarmApp> {
 
 
 
-
         floatingActionButtonLocation:
         FloatingActionButtonLocation.centerFloat,
         floatingActionButton: FloatingActionButton(
@@ -53,6 +53,7 @@ class _AlarmApp extends State<AlarmApp> {
           child: const Icon(Icons.add),
         ),
       );
+
   }
 
   Future<void> getAlarms() async {
