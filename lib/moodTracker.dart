@@ -1,9 +1,11 @@
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firstapp/moodData.dart';
+import 'package:firstapp/moodGraphSelector.dart';
 import 'package:flutter/material.dart';
 import 'addMoods.dart';
 import 'moodList.dart';
-import 'moodsGraph.dart';
+
 
 class MoodTracker extends StatefulWidget {
   @override
@@ -54,7 +56,7 @@ class _MoodTrackerState extends State<MoodTracker> {
                 child: Text('moods graph'),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                    return MoodsGraph();
+                    return moodGraphSelector();
                   }));
                 },
               )
