@@ -53,7 +53,7 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> with TickerProviderSta
                   ],
                   labelColor: Colors.red,
                   indicator: UnderlineTabIndicator(
-                    borderSide: BorderSide(color: Colors.deepPurple, width: 4.0),
+                    borderSide: BorderSide(color: Colors.red, width: 4.0),
                     insets: EdgeInsets.only(bottom: 44),
                   ),
                   unselectedLabelColor: Colors.grey,
