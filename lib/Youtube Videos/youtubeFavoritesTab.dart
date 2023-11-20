@@ -20,7 +20,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
     return Scaffold(
       floatingActionButton: null,
       body: StreamBuilder(
-          stream: FirebaseFirestore.instance.collection('Videos').snapshots(),
+          stream: FirebaseFirestore.instance.collection('YoutubeVideos').snapshots(),
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
               return Center(
@@ -70,33 +70,56 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
               controller: favoritesVideos[index].controller,
               liveUIColor: Colors.amber,
             ),
-            Padding(
-              padding: EdgeInsets.only(top: 5, bottom: 2),
-              child: IconButton(
-                icon: Icon(
-                  favoritesVideos[index].iconTrueOrFalse ? Icons.favorite : Icons.favorite_border,
-                  color: Colors.red,
-                  size: 20.0,
+            Row(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(top: 5, bottom: 2),
+                  child: IconButton(
+                    icon: Icon(
+                      favoritesVideos[index].iconTrueOrFalse ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
+                      color: Colors.red,
+                      size: 20.0,
+                    ),
+                    onPressed: () {
+                      favoritesVideos[index].iconTrueOrFalse = !favoritesVideos[index].iconTrueOrFalse;
+                      setState(() {
+                        String docID = favoritesVideos[index].documentID;
+                        if (favoritesVideos[index].iconTrueOrFalse == true) {
+                          databaseReference.doc(docID).update({
+                            'isFavorite': true,
+                          });
+                          favoritesVideos.add(favoritesVideos[index]);
+                        }
+                        else {
+                          databaseReference.doc(docID).update({
+                            'isFavorite': false,
+                          });
+                          favoritesVideos.remove(favoritesVideos[index]);
+                        }
+                      });
+                      },
+                  ),
                 ),
-                onPressed: () {
-                  favoritesVideos[index].iconTrueOrFalse = !favoritesVideos[index].iconTrueOrFalse;
-                  setState(() {
-                    String docID = favoritesVideos[index].documentID;
-                    if (favoritesVideos[index].iconTrueOrFalse == true) {
-                      databaseReference.doc(docID).update({
-                        'isFavorite': true,
+                Padding(
+                  padding: EdgeInsets.only(top: 5, bottom: 2),
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.thumb_down_alt_outlined,
+                      color: Colors.grey,
+                      size: 20.0,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        if (favoritesVideos.contains(allVideos[index])) {
+                          favoritesVideos.remove(allVideos[index]);
+                        }
+                        allVideos.remove(index);
+                        removeFromDatabase(index);
                       });
-                        favoritesVideos.add(favoritesVideos[index]);
-                    }
-                    else {
-                      databaseReference.doc(docID).update({
-                        'isFavorite': false,
-                      });
-                        favoritesVideos.remove(favoritesVideos[index]);
-                    }
-                  });
-                },
-              ),
+                    },
+                  ),
+                ),
+              ],
             ),
           ],
         ),

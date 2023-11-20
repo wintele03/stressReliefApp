@@ -17,7 +17,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   }
 
   void fetchVideosFromDatabase() async {
-    var snapshot = await FirebaseFirestore.instance.collection('Videos').get();
+    var snapshot = await FirebaseFirestore.instance.collection('YoutubeVideos').get();
     getVideosInDatabase(snapshot.docs);
     if (favoritesVideos.isEmpty) {
       getFavorites();
@@ -60,7 +60,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
     return Scaffold(
       floatingActionButton: null,
       body: StreamBuilder(
-        stream: FirebaseFirestore.instance.collection('Videos').snapshots(),
+        stream: FirebaseFirestore.instance.collection('YoutubeVideos').snapshots(),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return Center(
@@ -110,33 +110,56 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
                 controller: allVideos[index].controller,
                 liveUIColor: Colors.amber,
             ),
-            Padding(
-              padding: EdgeInsets.only(top: 5, bottom: 2),
-              child: IconButton(
-                icon: Icon(
-                  allVideos[index].iconTrueOrFalse ? Icons.favorite : Icons.favorite_border,
-                  color: Colors.red,
-                  size: 20.0,
+            Row(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(top: 5, bottom: 2),
+                  child: IconButton(
+                    icon: Icon(
+                      allVideos[index].iconTrueOrFalse ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
+                      color: Colors.red,
+                      size: 20.0,
+                    ),
+                    onPressed: () {
+                      allVideos[index].iconTrueOrFalse = !allVideos[index].iconTrueOrFalse;
+                      setState(() {
+                        String docID = allVideos[index].documentID;
+                        if (allVideos[index].iconTrueOrFalse == true) {
+                          databaseReference.doc(docID).update({
+                            'isFavorite': true,
+                          });
+                          favoritesVideos.add(allVideos[index]);
+                        }
+                        else {
+                          databaseReference.doc(docID).update({
+                            'isFavorite': false,
+                          });
+                          favoritesVideos.remove(allVideos[index]);
+                        }
+                      });
+                    },
+                  ),
                 ),
-                onPressed: () {
-                  allVideos[index].iconTrueOrFalse = !allVideos[index].iconTrueOrFalse;
-                  setState(() {
-                    String docID = allVideos[index].documentID;
-                    if (allVideos[index].iconTrueOrFalse == true) {
-                      databaseReference.doc(docID).update({
-                          'isFavorite': true,
-                      });
-                        favoritesVideos.add(allVideos[index]);
-                    }
-                    else {
-                      databaseReference.doc(docID).update({
-                        'isFavorite': false,
-                      });
-                        favoritesVideos.remove(allVideos[index]);
-                    }
-                  });
-                },
-              ),
+                Padding(
+                  padding: EdgeInsets.only(top: 5, bottom: 2),
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.thumb_down_alt_outlined,
+                      color: Colors.grey,
+                      size: 20.0,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        if (favoritesVideos.contains(allVideos[index])) {
+                          favoritesVideos.remove(allVideos[index]);
+                        }
+                        allVideos.remove(index);
+                        removeFromDatabase(index);
+                        });
+                    },
+                  ),
+                ),
+              ],
             ),
           ],
         ),
