@@ -2,18 +2,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'moodData.dart';
-import 'activitiesGraphs/BActivityGraph.dart';
-import 'activitiesGraphs/EActivityGraph.dart';
-import 'activitiesGraphs/GActivityGraph.dart';
-import 'activitiesGraphs/HActivityGraph.dart';
-import 'activitiesGraphs/MActivityGraph.dart';
-import 'activitiesGraphs/SActivityGraph.dart';
-import 'moodsGraphs/NAMoodsGraph.dart';
-import 'moodsGraphs/RMoodsGraph.dart';
-import 'moodsGraphs/SpMoodsGraph.dart';
-import 'moodsGraphs/SwMoodsGraph.dart';
-import 'moodsGraphs/WHMoodsGraph.dart';
-import 'moodsGraphs/WLMoodsGraph.dart';
+
+import 'Graph.dart';
+
 
 class moodGraphSelector extends StatefulWidget {
   @override
@@ -22,7 +13,22 @@ class moodGraphSelector extends StatefulWidget {
 
 class _moodGraphSelectorState extends State<moodGraphSelector> {
   moodData Moods = new moodData();
-
+  final activityLabels = [
+    'None',
+    'Walk/Hike',
+    'Run',
+    'Swim',
+    'Weights',
+    'Sports'
+  ];
+  final moodLabels = [
+    'Happy',
+    'Sad',
+    'Mad',
+    'Goofy',
+    'Exhausted',
+    'Broken',
+  ];
   @override
   void initState() {
     Moods.getData();
@@ -144,84 +150,84 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return NAMoodsGraph(Moods.NAtotal);
+                                                return Graph(Moods.NAtotal, moodLabels, "Moods for: No Activities");
                                               }));
                                       break;
                                     case 1: //'Walking/Hiking',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return WHMoodsGraph(Moods.WHtotal);
+                                                return Graph(Moods.WHtotal, moodLabels, "Moods for: Walking/Hiking");
                                               }));
                                       break;
                                     case 2: //'Running',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return RMoodsGraph(Moods.Rtotal);
+                                                return Graph(Moods.Rtotal, moodLabels, "Moods for: Running");
                                               }));
                                       break;
                                     case 3: //'Swimming',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return SwMoodsGraph(Moods.Swtotal);
+                                                return Graph(Moods.Swtotal, moodLabels, "Moods for: Swimming");
                                               }));
                                       break;
                                     case 4: //'Weight Lifting',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return WLMoodsGraph(Moods.WLtotal);
+                                                return Graph(Moods.WLtotal, moodLabels, "Moods for: Weight Lifting");
                                               }));
                                       break;
                                     case 5: //'Sports',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return SpMoodsGraph(Moods.Sptotal);
+                                                return Graph(Moods.Sptotal, moodLabels, "Moods for: Sports");
                                               }));
                                       break;
                                     case 6: //'Happy',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return HActivityGraph(Moods.Htotal);
+                                                return Graph(Moods.Htotal, activityLabels, "Activities for: Happy");
                                               }));
                                       break;
                                     case 7: //'Sad',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return SActivityGraph(Moods.Stotal);
+                                                return Graph(Moods.Stotal, activityLabels, "Activities for: Sad");
                                               }));
                                       break;
                                     case 8: //'Mad',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return MActivityGraph(Moods.Mtotal);
+                                                return Graph(Moods.Mtotal, activityLabels, "Activities for: Mad");
                                               }));
                                       break;
                                     case 9: //'Goofy',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return GActivityGraph(Moods.Gtotal);
+                                                return Graph(Moods.Gtotal, activityLabels, "Activities for: Goofy");
                                               }));
                                       break;
                                     case 10: //'Exhausted',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return EActivityGraph(Moods.Etotal);
+                                                return Graph(Moods.Etotal, activityLabels, "Activities for: Exhausted");
                                               }));
                                       break;
                                     case 11: //'Broken',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return BActivityGraph(Moods.Btotal);
+                                                return Graph(Moods.Btotal, activityLabels, "Activities for: Broken");
                                               }));
                                       break;
                                   }

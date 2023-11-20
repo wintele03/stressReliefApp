@@ -4,24 +4,33 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
-class NAMoodsGraph extends StatefulWidget {
-  List<double> total= [];
-  NAMoodsGraph(List<double> totals){
-    total = totals;
-  }
-  @override
-  _NAMoodsGraphState createState() => _NAMoodsGraphState(total);
+class Graph extends StatefulWidget {
 
+  List<double> total= [];
+  List<String> labels = [];
+  String title = '';
+  Graph(List<double> totals, List<String> label, String titles){
+    total = totals;
+    labels = label;
+    title = titles;
+  }
+
+  @override
+  _GraphState createState() => _GraphState(total, labels, title);
 
 }
 
-class _NAMoodsGraphState extends State<NAMoodsGraph> {
-  _NAMoodsGraphState(List<double> totals){
+class _GraphState extends State<Graph> {
+  _GraphState(List<double> totals, List<String> labels, String titles){
     total = totals;
+    label = labels;
+    title = titles;
   }
-
+  String title = '';
+  double max = 0;
   final double width = 15;
   List<double> total = [];
+  List<String> label = [];
   List<BarChartGroupData> rawBarGroups = [];
 
 
@@ -45,43 +54,22 @@ class _NAMoodsGraphState extends State<NAMoodsGraph> {
       barGroup6,
     ];
     rawBarGroups = items;
-}
+    max = getMaxY();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                makeTransactionsIcon(),
-                const SizedBox(
-                  width: 38,
-                ),
-                const Text(
-                  'Transactions',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
-                ),
-                const SizedBox(
-                  width: 4,
-                ),
-                const Text(
-                  'state',
-                  style: TextStyle(color: Color(0xff77839a), fontSize: 16),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 38,
-            ),
-            Expanded(
-              child: BarChart(
-                BarChartData(
-                  maxY: 10,
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+      ),
+      body: Column(
+        children: <Widget>[
+
+          Expanded(
+            child: BarChart(
+              BarChartData(
+                maxY: max,
 
                   titlesData: FlTitlesData(
                     show: true,
@@ -120,7 +108,6 @@ class _NAMoodsGraphState extends State<NAMoodsGraph> {
             ),
           ],
         ),
-      ),
     );
   }
 
@@ -132,11 +119,13 @@ class _NAMoodsGraphState extends State<NAMoodsGraph> {
     );
     String text;
     if (value == 0) {
-      text = '1';
-    } else if (value == 5) {
-      text = '5';
-    } else if (value == 9) {
-      text = '9';
+      text = '0';
+    } else if (value == (max / 4).round()) {
+      text = (max / 4).round().toString();
+    } else if (value == (max / 2).round()) {
+      text = (max / 2).round().toString();
+    } else if (value == (3 * max / 4).round()) {
+      text = (3 * max / 4).round().toString();
     } else {
       return Container();
     }
@@ -148,14 +137,13 @@ class _NAMoodsGraphState extends State<NAMoodsGraph> {
   }
 
   Widget bottomTitles(double value, TitleMeta meta) {
-    final titles = <String>['Happy', 'Sad', 'Mad', 'Goofy', 'Exhausted', 'Broken'];
-
+    final titles = label;
     final Widget text = Text(
       titles[value.toInt()],
       style: const TextStyle(
         color: Color(0xff7589a2),
         fontWeight: FontWeight.bold,
-        fontSize: 14,
+        fontSize: 12,
       ),
     );
 
@@ -180,50 +168,14 @@ class _NAMoodsGraphState extends State<NAMoodsGraph> {
     );
   }
 
-  Widget makeTransactionsIcon() {
-    const width = 4.5;
-    const space = 3.5;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Container(
-          width: width,
-          height: 10,
-          color: Colors.white.withOpacity(0.4),
-        ),
-        const SizedBox(
-          width: space,
-        ),
-        Container(
-          width: width,
-          height: 28,
-          color: Colors.white.withOpacity(0.8),
-        ),
-        const SizedBox(
-          width: space,
-        ),
-        Container(
-          width: width,
-          height: 42,
-          color: Colors.white.withOpacity(1),
-        ),
-        const SizedBox(
-          width: space,
-        ),
-        Container(
-          width: width,
-          height: 28,
-          color: Colors.white.withOpacity(0.8),
-        ),
-        const SizedBox(
-          width: space,
-        ),
-        Container(
-          width: width,
-          height: 10,
-          color: Colors.white.withOpacity(0.4),
-        ),
-      ],
-    );
+  double getMaxY()
+  {
+    double max = 0;
+    for(int i = 0; i < total.length; i++){
+      if(total[i] > max){
+        max = total[i];
+      }
+    }
+    return max + .4;
   }
 }
