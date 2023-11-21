@@ -1,7 +1,7 @@
 
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firstapp/moodData.dart';
-import 'package:firstapp/moodGraphSelector.dart';
+import 'package:firstapp/Mood%20Tracking/moodData.dart';
+import 'package:firstapp/Mood%20Tracking/moodGraphSelector.dart';
 import 'package:flutter/material.dart';
 import 'addMoods.dart';
 import 'moodList.dart';
