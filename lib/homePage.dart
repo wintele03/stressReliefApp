@@ -2,7 +2,6 @@ import 'dart:core';
 import 'package:firstapp/Youtube%20Videos/youtubeMenuScreen.dart';
 import 'package:firstapp/journalApp.dart';
 import 'package:firstapp/moodTracker.dart';
-
 import 'Alarm System/alarmApp.dart';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
@@ -83,7 +82,7 @@ class Home extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
-                                return MyJournalPage();
+                                return MyJournalApp();
                               }));
                         },
                       ),

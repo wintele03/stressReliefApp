@@ -1,6 +1,6 @@
-//import 'package:firstapp/subjectLine.dart';
+import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 
-//TODO: if there's time look into: https://pub.dev/packages/scribble
+//TODO: look into: https://pub.dev/packages/scribble
 
 /*
   JournalEntry
@@ -10,7 +10,7 @@
 class JournalEntry {
 
   late DateTime _entryDate;
-  //late Subject _entrySubject;
+  late Subject _entrySubject;
   late String _entryText;
 
   /*Object constructor
@@ -19,9 +19,9 @@ class JournalEntry {
   entrySubject: subject of the journal entry
   entryText: journal entry text itself
   */
-  JournalEntry (DateTime entryDate, /*Subject entrySubject,*/ String entryText) {
+  JournalEntry (DateTime entryDate, Subject entrySubject, String entryText) {
     this._entryDate = entryDate;
-    //this._entrySubject = entrySubject;
+    this._entrySubject = entrySubject;
     this._entryText = entryText;
   }
 
@@ -45,7 +45,7 @@ class JournalEntry {
   }
 
   /* getEntrySubject
-/*
+
   returns the entry subject of the journal entry as a Subject object
   @return Subject entrySubject
   */
@@ -61,7 +61,6 @@ class JournalEntry {
   void setEntrySubject(Subject entrySubject) {
     this._entrySubject = entrySubject;
   }
-*/
 
   /* getEntryText
 
@@ -80,5 +79,14 @@ class JournalEntry {
   */
   void setEntryText(String entryText) {
     this._entryText = entryText;
+  }
+
+  /* toString
+
+  returns the journal entry as a String in the format (entryDate : entrySubject : entryText)
+  @param returns the string in the format above
+   */
+  String toString() {
+    return (this._entryDate.toString()+ ":" + this._entrySubject.getSubject() + ":" + this.getEntryText());
   }
 }

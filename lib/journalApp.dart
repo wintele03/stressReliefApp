@@ -1,23 +1,18 @@
-import 'package:firstapp/journalEntry.dart';
-//import 'package:firstapp/subjectLine.dart';
 import 'package:flutter/material.dart';
+import 'package:firstapp/addJournal.dart';
+import 'package:firstapp/journalList.dart';
 
-class MyJournalPage extends StatefulWidget {
+
+class MyJournalApp extends StatefulWidget {
   @override
-  MyJournalPageState createState() => MyJournalPageState();
+  _MyJournalAppState createState() => _MyJournalAppState();
 }
 
-List<JournalEntry> journalEntries = [];
-List<Widget> textEntries = [];
-
-class MyJournalPageState extends State<MyJournalPage> {
-
-  TextEditingController getText = TextEditingController();
+class _MyJournalAppState extends State<MyJournalApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold (
+    return Scaffold(
         appBar: AppBar(
           title: Text('MyJournalApp'),
           centerTitle: true,
@@ -25,43 +20,46 @@ class MyJournalPageState extends State<MyJournalPage> {
         body: Center(
           child: Column(
               children: <Widget>[
-                TextField(
-                  controller: getText,
-                  keyboardType: TextInputType.multiline,
+
+                Padding(
+                    padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+                    child: Text("Journal Entries", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan), textScaleFactor: 3,),
                 ),
+
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.cyan
                   ),
-                  child: Text('Submit Entry'),
+
+                  child: Text('Add Journal Entries'),
+
                   onPressed: () {
-                    addEntry(getText.text);
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (BuildContext context) {
+                          return MyJournalPage();
+                        }));
                   }
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: textEntries,
-                    )
-                  )
-                )
-              ]
+
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.cyan
+                ),
+
+                child: Text('Past Journal Entries'),
+
+                onPressed: () {
+
+                  Navigator.of(context).push(MaterialPageRoute(
+                  builder: (BuildContext context) {
+                    return JournalList();
+                  }));
+                }
+
+                ),
+              ],
           )
         )
-      )
-    );
-  }
-
-  addEntry(String message) {
-    setState(() {
-      JournalEntry j = new JournalEntry(DateTime.now(), message);
-      journalEntries.add(j);
-      String text = j.getEntryDate().toString() + ": " + j.getEntryText();
-      Text entry = Text(
-        text,
-        style: TextStyle(fontSize: 25)
       );
-      textEntries.add(entry);
-    });
+    }
   }
-}
