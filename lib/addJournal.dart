@@ -9,8 +9,6 @@ class MyJournalPage extends StatefulWidget {
   _MyJournalPageState createState() => _MyJournalPageState();
 }
 
-List<Widget> textEntries = [];
-
 class _MyJournalPageState extends State<MyJournalPage> {
   final databaseReference = FirebaseFirestore.instance.collection("JournalEntries");
   TextEditingController getText = TextEditingController();
@@ -30,14 +28,23 @@ class _MyJournalPageState extends State<MyJournalPage> {
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text("Add Journal Entry", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan), textScaleFactor: 3,),
             ),
-
             TextField(
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Enter a Subject:',
+              ),
                 controller: getSubject,
                 keyboardType: TextInputType.text
             ),
-            TextField(
+            SizedBox(height: 8),
+            TextFormField(
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Enter some text here:',
+              ),
               controller: getText,
               keyboardType: TextInputType.multiline,
+              maxLines: 10,
             ),
             ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -60,8 +67,14 @@ class _MyJournalPageState extends State<MyJournalPage> {
 
   addEntry(String subject, String message) {
     setState(() {
-      Subject s = new Subject(subject);
-      JournalEntry j = new JournalEntry(DateTime.now(), s, message);
+      DateTime now = DateTime.now();
+      Subject s = new Subject("");
+      if(subject.isNotEmpty) {
+        s.setSubject(subject);
+      } else {
+        s.setSubject(now.month.toString() + ' ' + now.day.toString());
+      }
+      JournalEntry j = new JournalEntry(now, s, message);
       addToDatabase(j);
     });
   }

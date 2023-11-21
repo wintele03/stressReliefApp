@@ -26,8 +26,7 @@ class _JournalListState extends State<JournalList> {
         appBar: AppBar(
           title: Text('Your past Journal Entries: '),
         ),
-        body:
-        ListView.builder(
+        body: ListView.builder(
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
@@ -36,12 +35,6 @@ class _JournalListState extends State<JournalList> {
               return Card(
                   child: Column(
                       children: <Widget>[
-
-                        Padding(
-                          padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                          child: Text("Past Journal Entries", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan), textScaleFactor: 3,),
-                        ),
-
                         ListTile(
                           title: Text(entryList[i].getEntrySubject().getSubject()),
                         ),
