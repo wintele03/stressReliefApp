@@ -55,8 +55,8 @@ class _RepeatAlarm extends State<RepeatAlarm> {
       android: androidPlatformChannelSpecifics,
     );
 
-    final Time time = Time(8, 0, 0);
-
+    final Time time = Time();
+23
     final DateTime now = DateTime.now();
     final DateTime dateTime= DateTime(
       now.year,

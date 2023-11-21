@@ -3,6 +3,7 @@ import 'dart:core';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import 'alarmLogic.dart';
+import 'RepeatAlarm.dart';
 
 class CreateNewAlarm extends StatefulWidget {
   @override
@@ -17,6 +18,8 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
   TextEditingController minuteController = TextEditingController();
   @override
   Widget build(BuildContext context) {
+    RepeatAlarm();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Information for new Alarm'),
@@ -87,6 +90,4 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
       ),
     );
   }
-
-
 }
