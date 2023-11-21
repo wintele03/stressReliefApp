@@ -18,8 +18,6 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
   TextEditingController minuteController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    RepeatAlarm();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Information for new Alarm'),
@@ -85,6 +83,19 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                 },
               ),
             ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue
+              ),
+              child: Text('Repeat'),
+              onPressed: (){
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (BuildContext context){
+                      return RepeatAlarm();
+                    }
+                ));
+              },
+            )
           ],
         ),
       ),

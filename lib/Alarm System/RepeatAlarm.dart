@@ -56,7 +56,7 @@ class _RepeatAlarm extends State<RepeatAlarm> {
     );
 
     final Time time = Time();
-23
+
     final DateTime now = DateTime.now();
     final DateTime dateTime= DateTime(
       now.year,
@@ -107,7 +107,7 @@ class _RepeatAlarm extends State<RepeatAlarm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Repeating Alarm for Weekdays'),
+        title: Text('Repeat Alarm for Weekdays'),
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -137,7 +137,7 @@ class _RepeatAlarm extends State<RepeatAlarm> {
                   child: Text(
                     _getDayShortName(day),
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Colors.blue,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
