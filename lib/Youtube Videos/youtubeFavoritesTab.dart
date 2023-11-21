@@ -100,25 +100,6 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
                       },
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(top: 5, bottom: 2),
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.thumb_down_alt_outlined,
-                      color: Colors.grey,
-                      size: 20.0,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        if (favoritesVideos.contains(allVideos[index])) {
-                          favoritesVideos.remove(allVideos[index]);
-                        }
-                        allVideos.remove(index);
-                        removeFromDatabase(index);
-                      });
-                    },
-                  ),
-                ),
               ],
             ),
           ],
