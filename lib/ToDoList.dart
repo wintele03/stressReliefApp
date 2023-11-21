@@ -1,10 +1,10 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 
 class ToDoList extends StatefulWidget {
-  @override  _ToDoListState createState() => _ToDoListState();
+  @override
+  _ToDoListState createState() => _ToDoListState();
 }
 
 
