@@ -1,3 +1,4 @@
+import 'package:firstapp/Alarm%20System/alarmLogic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -6,10 +7,10 @@ class RepeatAlarm extends StatefulWidget {
   @override
   _RepeatAlarm createState() => _RepeatAlarm();
 }
-
+List<bool> selectedDays = List.generate(7, (index) => false);
 class _RepeatAlarm extends State<RepeatAlarm> {
   late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
-  List<bool> selectedDays = List.generate(7, (index) => false);
+  //List<bool> selectedDays = List.generate(7, (index) => false);
 
   @override
   void initState() {
@@ -114,7 +115,7 @@ class _RepeatAlarm extends State<RepeatAlarm> {
         children: [
           Text(
             'Select Weekdays for Alarm:',
-            style: TextStyle(fontSize: 20),
+            style: const TextStyle(fontSize: 20), //textAlign: TextAlign.center,
           ),
           SizedBox(height: 10),
           Wrap(
@@ -131,13 +132,13 @@ class _RepeatAlarm extends State<RepeatAlarm> {
                 child: Container(
                   padding: EdgeInsets.all(8.0),
                   decoration: BoxDecoration(
-                    color: selectedDays[index] ? Colors.blue : Colors.grey,
+                    color: selectedDays[index] ? Colors.blue : Colors.green,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   child: Text(
                     _getDayShortName(day),
                     style: TextStyle(
-                      color: Colors.blue,
+                      color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -147,14 +148,23 @@ class _RepeatAlarm extends State<RepeatAlarm> {
           ),
           SizedBox(height: 20),
           ElevatedButton(
-            onPressed: _scheduleRepeatingAlarm,
-            child: Text('Schedule Alarm'),
+            child: Text('Save Repeat'),
+            onPressed: (){
+              _scheduleRepeatingAlarm();
+              Navigator.pop(context);
+              addRepeat();
+            }
           ),
         ],
       ),
     );
   }
 
+  void addRepeat(){
+    databaseReference.add({
+      'repeat': selectedDays.toString()
+    });
+  }
   String _getDayShortName(int day) {
     switch (day) {
       case 1:
