@@ -242,12 +242,11 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
 
   Future<void> getHomeworkAssignments() async {
     homeworkAssignmentsList.clear();
-    await FirebaseFirestore.instance.collection("Homework_Assignment").get().then(
+    await FirebaseFirestore.instance.collection("Homework_Assignments").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          homeworkAssignmentsList.add(HomeworkAssignment(
-              docSnapshot.get('Assignment Name').toString(),
-              docSnapshot.get('Due Date').toString()));
+          homeworkAssignmentsList.add(HomeworkAssignment(docSnapshot.get('Assignment Name').toString(), docSnapshot.get('Due Date').toString()));
+
         }
       },
       onError: (e) => print("Error completing: $e"),
