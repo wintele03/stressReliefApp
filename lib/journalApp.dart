@@ -14,7 +14,7 @@ class _MyJournalAppState extends State<MyJournalApp> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('MyJournalApp'),
+          title: Text('My Journals'),
           centerTitle: true,
         ),
         body: Center(

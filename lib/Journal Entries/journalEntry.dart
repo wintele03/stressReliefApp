@@ -1,7 +1,5 @@
 import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 
-//TODO: look into: https://pub.dev/packages/scribble
-
 /*
   JournalEntry
 

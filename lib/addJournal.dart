@@ -18,7 +18,7 @@ class _MyJournalPageState extends State<MyJournalPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('MyJournalApp'),
+        title: Text('My Journals'),
         centerTitle: true,
       ),
       body: Center(
@@ -66,17 +66,23 @@ class _MyJournalPageState extends State<MyJournalPage> {
   }
 
   addEntry(String subject, String message) {
-    setState(() {
-      DateTime now = DateTime.now();
-      Subject s = new Subject("");
-      if(subject.isNotEmpty) {
-        s.setSubject(subject);
-      } else {
-        s.setSubject(now.month.toString() + ' ' + now.day.toString());
-      }
-      JournalEntry j = new JournalEntry(now, s, message);
-      addToDatabase(j);
-    });
+    DateTime now = DateTime.now();
+    Subject s = new Subject("");
+    String text = message;
+    String subjectText = subject;
+
+    if(subject.isEmpty && subjectText.isEmpty) {
+      subjectText = now.month.toString() + ' ' + now.day.toString();
+    }
+
+    s.setSubject(subjectText);
+
+    if(message.isEmpty && text.isEmpty) {
+      text = s.getSubject();
+    }
+
+    JournalEntry j = new JournalEntry(now, s, text);
+    addToDatabase(j);
   }
 
   addToDatabase(JournalEntry j) {
