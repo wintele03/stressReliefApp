@@ -1,8 +1,10 @@
 
 import 'dart:core';
+import 'dart:ui';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../Colors.dart';
 
 class Graph extends StatefulWidget {
 
@@ -38,12 +40,12 @@ class _GraphState extends State<Graph> {
   @override
   void initState() {
     super.initState();
-    final barGroup1 = makeGroupData(0, total[0], Colors.redAccent);
-    final barGroup2 = makeGroupData(1, total[1], Colors.orangeAccent);
-    final barGroup3 = makeGroupData(2, total[2], Colors.yellow);
-    final barGroup4 = makeGroupData(3, total[3], Colors.lightGreenAccent);
-    final barGroup5 = makeGroupData(4, total[4], Colors.lightBlue);
-    final barGroup6 = makeGroupData(5, total[5], Colors.purpleAccent);
+    final barGroup1 = makeGroupData(0, total[0], appColors.Lavender);
+    final barGroup2 = makeGroupData(1, total[1], appColors.lightLavender);
+    final barGroup3 = makeGroupData(2, total[2], appColors.Lavender);
+    final barGroup4 = makeGroupData(3, total[3], appColors.lightLavender);
+    final barGroup5 = makeGroupData(4, total[4], appColors.Lavender);
+    final barGroup6 = makeGroupData(5, total[5], appColors.lightLavender);
 
     final items = [
       barGroup1,
@@ -60,8 +62,10 @@ class _GraphState extends State<Graph> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
-        title: Text(title),
+        title: Text(title, selectionColor: appColors.Cream),
+        backgroundColor: appColors.Lavender,
       ),
       body: Column(
         children: <Widget>[
@@ -113,7 +117,7 @@ class _GraphState extends State<Graph> {
 
   Widget leftTitles(double value, TitleMeta meta) {
     const style = TextStyle(
-      color: Color(0xff7589a2),
+      color: appColors.Lavender,
       fontWeight: FontWeight.bold,
       fontSize: 14,
     );
@@ -141,7 +145,7 @@ class _GraphState extends State<Graph> {
     final Widget text = Text(
       titles[value.toInt()],
       style: const TextStyle(
-        color: Color(0xff7589a2),
+        color: appColors.Lavender,
         fontWeight: FontWeight.bold,
         fontSize: 12,
       ),
@@ -176,6 +180,6 @@ class _GraphState extends State<Graph> {
         max = total[i];
       }
     }
-    return max + .4;
+    return max + .94;
   }
 }

@@ -1,5 +1,6 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 
 import 'MoodLog.dart';
@@ -22,12 +23,17 @@ class _MoodsListState extends State<MoodsList> {
   Widget build(BuildContext context){
 
     return Scaffold(
+      backgroundColor: appColors.darkCream,
         appBar: AppBar(
-          title: Text('previous mood logs: '),
+          backgroundColor: appColors.Lavender,
+          title: Text('previous mood logs: ',
+          style: TextStyle(
+            color: appColors.Cream
+          ),
+          ),
         ),
         body:
         ListView.builder(
-
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
             itemCount: moodList.length,
@@ -36,8 +42,17 @@ class _MoodsListState extends State<MoodsList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          title: Text(moodList[index].mood + "\n" + "\n" +moodList[index].date +"\n"),
-                          subtitle: Text(moodList[index].activity + "\n" + "\n" +moodList[index].description),
+                          tileColor: appColors.Cream,
+                          title: Text(moodList[index].mood + "\n" + "\n" +moodList[index].date +"\n",
+                          style: TextStyle(
+                            color: appColors.Lavender
+                          ),
+                          ),
+                          subtitle: Text(moodList[index].activity + "\n" + "\n" +moodList[index].description,
+                          style: TextStyle(
+                            color: appColors.Lavender
+                          ),
+                          ),
                         )
                       ]
                   )

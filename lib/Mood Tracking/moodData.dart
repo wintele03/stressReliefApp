@@ -2,32 +2,32 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class moodData {
-List<double> NAtotal = [.1,.1,.1,.1,.1,.1];
-List<double> WHtotal = [.1,.1,.1,.1,.1,.1];
-List<double> Rtotal = [.1,.1,.1,.1,.1,.1];
-List<double> Swtotal = [.1,.1,.1,.1,.1,.1];
-List<double> WLtotal = [.1,.1,.1,.1,.1,.1];
-List<double> Sptotal = [.1,.1,.1,.1,.1,.1];
-List<double> Htotal = [.1,.1,.1,.1,.1,.1];
-List<double> Stotal = [.1,.1,.1,.1,.1,.1];
-List<double> Mtotal = [.1,.1,.1,.1,.1,.1];
-List<double> Gtotal = [.1,.1,.1,.1,.1,.1];
-List<double> Etotal = [.1,.1,.1,.1,.1,.1];
-List<double> Btotal = [.1,.1,.1,.1,.1,.1];
+List<double> NAtotal = [.01,.01,.01,.01,.01,.01];
+List<double> WHtotal = [.01,.01,.01,.01,.01,.01];
+List<double> Rtotal = [.01,.01,.01,.01,.01,.01];
+List<double> Swtotal = [.01,.01,.01,.01,.01,.01];
+List<double> WLtotal = [.01,.01,.01,.01,.01,.01];
+List<double> Sptotal = [.01,.01,.01,.01,.01,.01];
+List<double> Htotal = [.01,.01,.01,.01,.01,.01];
+List<double> Stotal = [.01,.01,.01,.01,.01,.01];
+List<double> Mtotal = [.01,.01,.01,.01,.01,.01];
+List<double> Gtotal = [.01,.01,.01,.01,.01,.01];
+List<double> Etotal = [.01,.01,.01,.01,.01,.01];
+List<double> Btotal = [.01,.01,.01,.01,.01,.01];
   Future<void> getData() async{
 
-    NAtotal = [.1,.1,.1,.1,.1,.1];
-    WHtotal = [.1,.1,.1,.1,.1,.1];
-    Rtotal = [.1,.1,.1,.1,.1,.1];
-    Swtotal = [.1,.1,.1,.1,.1,.1];
-    WLtotal = [.1,.1,.1,.1,.1,.1];
-    Sptotal = [.1,.1,.1,.1,.1,.1];
-    Htotal = [.1,.1,.1,.1,.1,.1];
-    Stotal = [.1,.1,.1,.1,.1,.1];
-    Mtotal = [.1,.1,.1,.1,.1,.1];
-    Gtotal = [.1,.1,.1,.1,.1,.1];
-    Etotal = [.1,.1,.1,.1,.1,.1];
-    Btotal = [.1,.1,.1,.1,.1,.1];
+    NAtotal = [.01,.01,.01,.01,.01,.01];
+    WHtotal = [.01,.01,.01,.01,.01,.01];
+    Rtotal = [.01,.01,.01,.01,.01,.01];
+    Swtotal = [.01,.01,.01,.01,.01,.01];
+    WLtotal = [.01,.01,.01,.01,.01,.01];
+    Sptotal = [.01,.01,.01,.01,.01,.01];
+    Htotal = [.01,.01,.01,.01,.01,.01];
+    Stotal = [.01,.01,.01,.01,.01,.01];
+    Mtotal = [.01,.01,.01,.01,.01,.01];
+    Gtotal = [.01,.01,.01,.01,.01,.01];
+    Etotal = [.01,.01,.01,.01,.01,.01];
+    Btotal = [.01,.01,.01,.01,.01,.01];
 
     await FirebaseFirestore.instance.collection("moods").get().then(
             (querySnapshot) {

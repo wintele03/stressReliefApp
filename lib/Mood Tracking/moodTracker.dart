@@ -1,5 +1,6 @@
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/Mood%20Tracking/moodData.dart';
 import 'package:firstapp/Mood%20Tracking/moodGraphSelector.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,9 @@ class _MoodTrackerState extends State<MoodTracker> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
+        backgroundColor: appColors.Lavender,
         title: Text('Upcoming deadlines'),
       ),
       body: Center(
@@ -25,11 +28,11 @@ class _MoodTrackerState extends State<MoodTracker> {
             children: <Widget>[
               Padding(
                 padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.Lavender), textScaleFactor: 4,)
                 ,),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.blue
+                    backgroundColor: appColors.Lavender
                 ),
                 child: Text('add moods'),
                 onPressed: () {
@@ -40,7 +43,7 @@ class _MoodTrackerState extends State<MoodTracker> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.blue
+                  backgroundColor: appColors.Lavender
                 ),
                 child: Text('see moods'),
                 onPressed: () {
@@ -51,7 +54,7 @@ class _MoodTrackerState extends State<MoodTracker> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.blue
+                    backgroundColor: appColors.Lavender
                 ),
                 child: Text('moods graph'),
                 onPressed: () {

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -50,7 +51,7 @@ class _AddMoodsState extends State<AddMoods> {
                   .bottom,
             ),
             // Provide a background color for the popup.
-            color: CupertinoColors.systemBackground.resolveFrom(context),
+            color: appColors.Cream,
             // Use a SafeArea widget to avoid system overlaps.
             child: SafeArea(
               top: false,
@@ -63,7 +64,9 @@ class _AddMoodsState extends State<AddMoods> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
+        backgroundColor: appColors.Lavender,
         title: Text('log moods: '),
       ),
       body: DefaultTextStyle(
@@ -78,13 +81,20 @@ class _AddMoodsState extends State<AddMoods> {
            Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Text('Selected activity: '),
+              const Text('Selected activity: ',
+              style: TextStyle(
+                color: appColors.Lavender
+              ),
+              ),
               CupertinoButton(
+                color: appColors.Cream,
                 padding: EdgeInsets.zero,
                 // Display a CupertinoPicker with list of fruits.
                 onPressed: () =>
                     _showDialog(
                       CupertinoPicker(
+                        backgroundColor: appColors.Cream,
+
                         magnification: 1.22,
                         squeeze: 1.2,
                         useMagnifier: true,
@@ -101,7 +111,11 @@ class _AddMoodsState extends State<AddMoods> {
                         },
                         children:
                         List<Widget>.generate(activities.length, (int index) {
-                          return Center(child: Text(activities[index]));
+                          return Center(child: Text(activities[index],
+                          style: TextStyle(
+                            color: appColors.Lavender
+                          ),
+                          ));
                         }),
                       ),
                     ),
@@ -110,6 +124,7 @@ class _AddMoodsState extends State<AddMoods> {
                   activities[_selectedActivity],
                   style: const TextStyle(
                     fontSize: 22.0,
+                    color: appColors.Lavender,
                   ),
                 ),
               ),
@@ -119,13 +134,19 @@ class _AddMoodsState extends State<AddMoods> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Text('Selected Mood: '),
+              const Text('Selected Mood: ',
+              style: TextStyle(
+                color: appColors.Lavender
+              ),
+              ),
               CupertinoButton(
+                color: appColors.Cream,
                 padding: EdgeInsets.zero,
                 // Display a CupertinoPicker with list of fruits.
                 onPressed: () =>
                     _showDialog(
                       CupertinoPicker(
+                        backgroundColor: appColors.Cream,
                         magnification: 1.22,
                         squeeze: 1.2,
                         useMagnifier: true,
@@ -142,7 +163,11 @@ class _AddMoodsState extends State<AddMoods> {
                         },
                         children:
                         List<Widget>.generate(moods.length, (int index) {
-                          return Center(child: Text(moods[index]));
+                          return Center(child: Text(moods[index],
+                          style: TextStyle(
+                            color: appColors.Lavender
+                          ),
+                          ));
                         }),
                       ),
                     ),
@@ -151,6 +176,7 @@ class _AddMoodsState extends State<AddMoods> {
                   moods[_selectedMood],
                   style: const TextStyle(
                     fontSize: 22.0,
+                    color: appColors.Lavender
                   ),
                 ),
               ),
@@ -161,7 +187,9 @@ class _AddMoodsState extends State<AddMoods> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-              'Description: '
+              'Description: ',
+            style: TextStyle(color: appColors.Lavender),
+
           ),
           ]
       ),
@@ -187,9 +215,13 @@ class _AddMoodsState extends State<AddMoods> {
             children: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    backgroundColor: appColors.Lavender,
                 ),
-                child: Text('add mood log'),
+                child: Text('add mood log',
+                  style: TextStyle(
+                    color: appColors.Cream
+                  ),
+                ),
                 onPressed: () {
 
                 addMood(moods[_selectedMood], activities[_selectedActivity], descriptionController.text);

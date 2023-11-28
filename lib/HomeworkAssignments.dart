@@ -96,7 +96,7 @@ class _addHomeworkState extends State<addHomework> {
                     child: Center(
                       child: TextField(
                         controller: hourController,
-                        keyboardType: TextInputType.datetime,
+                        keyboardType: TextInputType.number,
                       ),
                     ),
                   ),
@@ -107,7 +107,7 @@ class _addHomeworkState extends State<addHomework> {
                       child: Center(
                         child: TextField(
                           controller: minuteController,
-                          keyboardType: TextInputType.datetime,
+                          keyboardType: TextInputType.number,
                         ),
                       )
                   )
