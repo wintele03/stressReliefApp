@@ -21,14 +21,14 @@ class _MoodTrackerState extends State<MoodTracker> {
       backgroundColor: appColors.Cream,
       appBar: AppBar(
         backgroundColor: appColors.Lavender,
-        title: Text('Upcoming deadlines'),
+        title: Text('Mood Tracker'),
       ),
       body: Center(
           child: Column(
             children: <Widget>[
               Padding(
                 padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.Lavender), textScaleFactor: 4,)
+                child: Text("Moods",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.Lavender), textScaleFactor: 4,)
                 ,),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(

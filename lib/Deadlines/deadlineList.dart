@@ -1,5 +1,6 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 
 
@@ -21,7 +22,9 @@ class _DeadlinesListState extends State<DeadlinesList> {
   Widget build(BuildContext context){
 
     return Scaffold(
+      backgroundColor: appColors.darkCream,
         appBar: AppBar(
+          backgroundColor: appColors.Orange,
           title: Text('upcoming deadlines: '),
         ),
         body:
@@ -35,9 +38,13 @@ class _DeadlinesListState extends State<DeadlinesList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
-
-                          title: Text(deadlineList[index].name),
-                          subtitle: Text(deadlineList[index].date),
+                          tileColor: appColors.Cream,
+                          title: Text(deadlineList[index].name, style: TextStyle(
+                            color: appColors.darkOrange
+                          ),),
+                          subtitle: Text(deadlineList[index].date, style: TextStyle(
+                              color: appColors.darkOrange
+                          ),),
 
                         )
                       ]

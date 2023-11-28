@@ -85,7 +85,7 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
         backgroundColor: appColors.Cream,
           appBar: AppBar(
             backgroundColor: appColors.Lavender,
-            title: Text('log moods: ',
+            title: Text('Mood Graphs: ',
             style: TextStyle(
               color: appColors.Cream
             ),
