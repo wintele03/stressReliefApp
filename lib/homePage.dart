@@ -1,11 +1,12 @@
 import 'dart:core';
+import 'package:firstapp/Youtube%20Videos/youtubeMenuScreen.dart';
 import 'package:firstapp/journalApp.dart';
+import 'package:firstapp/moodTracker.dart';
 import 'Alarm System/alarmApp.dart';
 import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'Deadline.dart';
-import 'Youtube Videos/youtubeVideoApp.dart';
 
 class Home extends StatelessWidget {
   @override
@@ -17,14 +18,15 @@ class Home extends StatelessWidget {
         home: Builder(
             builder: (context) => Scaffold(
               appBar: AppBar(
-                title: Text("StressFree!"),
+                title: Text("Stress Free!"),
               ),
               body: Center(
                   child: Column(
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                        child: Text("Stress Free!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue), textScaleFactor: 4,)
                         ,),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
@@ -89,10 +91,22 @@ class Home extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.blue
                         ),
+                        child: Text('Moods'),
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) {
+                                return MoodTracker();
+                              }));
+                        },
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue
+                        ),
                         child: Text('Youtube Videos'),
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                            return YoutubeVideoApp();
+                            return YoutubeMenuScreen();
                           }));
                         },
                       ),
