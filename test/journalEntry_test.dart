@@ -14,7 +14,7 @@ void main() {
     expect(true, true);
   });
 
-  JournalEntry entry2 = JournalEntry(entryDate, mySubject, "My second journal entry.");
+  JournalEntry entry2 = JournalEntry(entryDate, mySubject, "My second journal entry.", "");
 
   test('tests the get and set functions of the EntryDate variable', () {
     DateTime entryDate2 = DateTime.utc(2023, 11, 1);
@@ -36,5 +36,12 @@ void main() {
     entry2.setEntryText(newEntryText);
 
     expect(newEntryText, entry2.getEntryText());
+  });
+
+  test('tests the get and set function for the documentId', () {
+    String newDocumentID = "newDocID";
+    entry2.setDocumentID(newDocumentID);
+
+    expect(entry2, entry2.getDocumentID());
   });
 }

@@ -81,11 +81,20 @@ class JournalEntry {
     this._entryText = entryText;
   }
 
-  //TODO documentation
+  /* getEntryText
+
+  returns the documentID of the journal entry on the firestore as a String
+  @return String entryText
+  */
   String getDocumentID() {
     return this._documentID;
   }
 
+  /* setDocumentID
+
+  sets the the documentID of the journal entry on the firestore as a String
+  @param String entryText
+  */
   void setDocumentID(String documentID) {
     this._documentID = documentID;
   }
