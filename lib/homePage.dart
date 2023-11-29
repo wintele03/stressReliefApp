@@ -38,8 +38,12 @@ class Home extends StatelessWidget {
                             backgroundColor: appColors.Red,
                             padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                           ),
-                          icon: Icon(Icons.alarm, color: Colors.white70),
-                          label: Text('Alarms'),
+                          icon: Icon(Icons.alarm, color: appColors.deepBlue),
+                          label: Text('Alarms', style:
+                            TextStyle(
+                              color: appColors.deepBlue
+                            ),
+                          ),
                             onPressed: () {
                               Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                                 return AlarmApp();
@@ -59,8 +63,12 @@ class Home extends StatelessWidget {
                               backgroundColor: appColors.Orange,
                               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                             ),
-                            icon: Icon(Icons.pending_actions_sharp, color: Colors.white70),
-                            label: Text('Deadlines'),
+                            icon: Icon(Icons.pending_actions_sharp, color: appColors.deepBlue),
+                            label: Text('Deadlines', style:
+                            TextStyle(
+                                color: appColors.deepBlue
+                            ),
+                            ),
                               onPressed: () {
                                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                                     return Deadlines();
@@ -80,8 +88,12 @@ class Home extends StatelessWidget {
                           backgroundColor: appColors.Yellow,
                           padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                         ),
-                        icon: Icon(Icons.assignment_add, color: Colors.white70),
-                        label: Text('Homework Assignments'),
+                        icon: Icon(Icons.assignment_add, color: appColors.deepBlue),
+                        label: Text('Homework Assignments', style:
+                        TextStyle(
+                            color: appColors.deepBlue
+                        ),
+                        ),
                         onPressed: () {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (BuildContext context) {
@@ -101,8 +113,12 @@ class Home extends StatelessWidget {
                               ),
                               backgroundColor: appColors.Green
                           ),
-                          icon: Icon(Icons.format_list_bulleted_add, color: Colors.white70),
-                          label: Text('To-Do List'),
+                          icon: Icon(Icons.format_list_bulleted_add, color: appColors.deepBlue),
+                          label: Text('To-Do List', style:
+                          TextStyle(
+                              color: appColors.deepBlue
+                          ),
+                          ),
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (BuildContext context) {
@@ -122,8 +138,12 @@ class Home extends StatelessWidget {
                               ),
                               backgroundColor: appColors.Teal
                           ),
-                          icon: Icon(Icons.menu_book, color: Colors.white70),
-                          label: Text('Journal'),
+                          icon: Icon(Icons.menu_book, color: appColors.deepBlue),
+                          label: Text('Journal', style:
+                          TextStyle(
+                              color: appColors.deepBlue
+                          ),
+                          ),
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (BuildContext context) {
@@ -144,8 +164,12 @@ class Home extends StatelessWidget {
                               ),
                               backgroundColor: appColors.Blue
                           ),
-                          icon: Icon(Icons.label, color: Colors.white70),
-                          label: Text('Youtube Videos'),
+                          icon: Icon(Icons.label, color: appColors.deepBlue),
+                          label: Text('Youtube Videos', style:
+                          TextStyle(
+                              color: appColors.deepBlue
+                          ),
+                          ),
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                               return YoutubeMenuScreen();
@@ -164,8 +188,12 @@ class Home extends StatelessWidget {
                               ),
                               backgroundColor: appColors.Lavender
                           ),
-                          icon: Icon(Icons.psychology_sharp, color: Colors.white70),
-                          label: Text('Moods'),
+                          icon: Icon(Icons.psychology_sharp, color: appColors.deepBlue),
+                          label: Text('Moods', style:
+                          TextStyle(
+                              color: appColors.deepBlue
+                          ),
+                          ),
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (BuildContext context) {

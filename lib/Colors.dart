@@ -20,5 +20,5 @@ class appColors {
   static const Color lightLavender = Color.fromRGBO(250, 185, 255, 1);
 
 
-  static const Color deepBlue = Color.fromRGBO(20, 40, 255, .9);
+  static const Color deepBlue = Color.fromRGBO(20, 40, 155, .9);
 }
