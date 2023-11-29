@@ -72,7 +72,7 @@ class _MyJournalPageState extends State<MyJournalPage> {
     String subjectText = subject;
 
     if(subject.isEmpty && subjectText.isEmpty) {
-      subjectText = now.month.toString() + ' ' + now.day.toString();
+      subjectText = now.month.toString() + " " + now.day.toString() + " " + now.year.toString();
     }
 
     s.setSubject(subjectText);
@@ -81,7 +81,7 @@ class _MyJournalPageState extends State<MyJournalPage> {
       text = s.getSubject();
     }
 
-    JournalEntry j = new JournalEntry(now, s, text);
+    JournalEntry j = new JournalEntry(now, s, text, "");
     addToDatabase(j);
   }
 

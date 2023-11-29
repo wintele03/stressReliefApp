@@ -9,7 +9,7 @@ void main() {
   Subject mySubject = Subject(subject);
 
   test('tests the creation of the subject object', () {
-    JournalEntry entry1 = JournalEntry(entryDate, mySubject, "");
+    JournalEntry entry1 = JournalEntry(entryDate, mySubject, "", "");
     entry1.setEntryText("My first journal entry.");
     expect(true, true);
   });

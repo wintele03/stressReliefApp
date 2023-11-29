@@ -10,6 +10,7 @@ class JournalEntry {
   late DateTime _entryDate;
   late Subject _entrySubject;
   late String _entryText;
+  late String _documentID;
 
   /*Object constructor
 
@@ -17,10 +18,11 @@ class JournalEntry {
   entrySubject: subject of the journal entry
   entryText: journal entry text itself
   */
-  JournalEntry (DateTime entryDate, Subject entrySubject, String entryText) {
+  JournalEntry (DateTime entryDate, Subject entrySubject, String entryText, String documentID) {
     this._entryDate = entryDate;
     this._entrySubject = entrySubject;
     this._entryText = entryText;
+    this._documentID = documentID;
   }
 
   /* getEntryDate
@@ -77,6 +79,15 @@ class JournalEntry {
   */
   void setEntryText(String entryText) {
     this._entryText = entryText;
+  }
+
+  //TODO documentation
+  String getDocumentID() {
+    return this._documentID;
+  }
+
+  void setDocumentID(String documentID) {
+    this._documentID = documentID;
   }
 
   /* toString

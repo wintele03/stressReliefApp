@@ -1,3 +1,4 @@
+import 'package:firstapp/drawingApp.dart';
 import 'package:flutter/material.dart';
 import 'package:firstapp/addJournal.dart';
 import 'package:firstapp/journalList.dart';
@@ -50,12 +51,26 @@ class _MyJournalAppState extends State<MyJournalApp> {
 
                 onPressed: () {
 
-                  Navigator.of(context).push(MaterialPageRoute(
-                  builder: (BuildContext context) {
-                    return JournalList();
-                  }));
-                }
+                    Navigator.of(context).push(MaterialPageRoute(
+                    builder: (BuildContext context) {
+                      return JournalList();
+                    }));
+                  }
+                ),
 
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.cyan
+                    ),
+
+                    child: Text('Start Drawing'),
+
+                    onPressed: () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (BuildContext context) {
+                            return DrawingApp();
+                          }));
+                    }
                 ),
               ],
           )

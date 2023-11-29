@@ -13,6 +13,7 @@ class JournalList extends StatefulWidget {
 class _JournalListState extends State<JournalList> {
   final databaseReference = FirebaseFirestore.instance.collection('JournalEntries');
   List<JournalEntry> entryList = [];
+
   @override
   void initState() {
     super.initState();
@@ -38,15 +39,29 @@ class _JournalListState extends State<JournalList> {
                         ListTile(
                           title: Text(entryList[i].getEntrySubject().getSubject()),
                         ),
-                        TextButton(
-                            child: const Text('View'),
-                            onPressed: () {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (BuildContext context) {
-                                    return DisplayJournal(entryList[i]);
-                                  }));
-                            }
+                        Row(
+                          children: <TextButton>[
+                            TextButton(
+                                child: const Text('View'),
+                                onPressed: () {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (BuildContext context) {
+                                        return DisplayJournal(entryList[i]);
+                                      })
+                                  );
+                                }
+                            ),
+
+                            TextButton(
+                                child: const Text('Delete'),
+                                onPressed: () {
+                                  FirebaseFirestore.instance.collection("JournalEntries").doc(entryList[i].getDocumentID()).delete();
+                                  getJournalEntries();
+                                }
+                            ),
+                          ],
                         ),
+
                       ]
                   )
               );
@@ -57,8 +72,8 @@ class _JournalListState extends State<JournalList> {
 
   }
 
-  JournalEntry _createJournalEntry(String date, String subject, String text) {
-    JournalEntry _j = new JournalEntry(DateTime.parse(date), Subject(subject), text);
+  JournalEntry _createJournalEntry(String date, String subject, String text, String docID) {
+    JournalEntry _j = new JournalEntry(DateTime.parse(date), Subject(subject), text, docID);
     return _j;
   }
 
@@ -68,7 +83,7 @@ class _JournalListState extends State<JournalList> {
     await FirebaseFirestore.instance.collection("JournalEntries").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs)
-          entryList.add(_createJournalEntry((docSnapshot.get('Date')), docSnapshot.get('Subject'), docSnapshot.get('Text')));
+          entryList.add(_createJournalEntry((docSnapshot.get('Date')), docSnapshot.get('Subject'), docSnapshot.get('Text'), docSnapshot.id.toString()));
       },
       onError: (e) => print("Error completing: $e"),
     );

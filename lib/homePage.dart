@@ -26,7 +26,6 @@ class Home extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
                         child: Text("Stress Free!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue), textScaleFactor: 4,)
                         ,),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
