@@ -8,5 +8,4 @@ class appColors {
   static const Color Orange = Color.fromRGBO(255, 170, 127, 1);
   static const Color darkOrange = Color.fromRGBO(235, 120, 90, .95);
   static const Color lightLavender = Color.fromRGBO(250, 185, 255, 1);
-  //4283643
 }

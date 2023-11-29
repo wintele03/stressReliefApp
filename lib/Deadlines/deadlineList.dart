@@ -1,4 +1,6 @@
 
+//import 'dart:html';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +40,7 @@ class _DeadlinesListState extends State<DeadlinesList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
+
                           tileColor: appColors.Cream,
                           title: Text(deadlineList[index].name, style: TextStyle(
                             color: appColors.darkOrange
@@ -45,8 +48,27 @@ class _DeadlinesListState extends State<DeadlinesList> {
                           subtitle: Text(deadlineList[index].date, style: TextStyle(
                               color: appColors.darkOrange
                           ),),
+                        trailing: Icon(
+                        Icons.delete,
+                        color: appColors.Orange,
+                        ),
+                            onTap:  () async{
+                            setState(() {
+                            databaseReference.doc(deadlineList[index].documentID).delete().then((_) {
+                              print('Video successfully deleted!');
+                            }).catchError((error) {
+                              print('Error Deleting document: $error');
+                            });
 
-                        )
+                            });
+                            await getDeadlines();
+                            }
+
+
+
+
+
+                          ),
                       ]
                   )
               );
@@ -63,7 +85,7 @@ class _DeadlinesListState extends State<DeadlinesList> {
     await FirebaseFirestore.instance.collection("deadlines").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString()));
+          deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString(), docSnapshot.id.toString()));
 
         }
       },
@@ -75,10 +97,12 @@ class _DeadlinesListState extends State<DeadlinesList> {
 
     });
   }
+
 }
 class Deadline{
   String name;
   String date;
+  String documentID;
 
-  Deadline(this.name,this.date);
+  Deadline(this.name,this.date, this.documentID);
 }
