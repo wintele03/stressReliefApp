@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/Youtube%20Videos/youtubeMenuScreen.dart';
 import 'package:firstapp/journalApp.dart';
 import 'package:firstapp/Mood%20Tracking/moodTracker.dart';
@@ -17,12 +18,13 @@ class Home extends StatelessWidget {
         ),
         home: Builder(
             builder: (context) => Scaffold(
+              backgroundColor: appColors.Cream,
               body: Center(
                   child: Column(
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(top: 100.0, bottom: 20.0),
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue), textScaleFactor: 4,)
+                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.darkBlue), textScaleFactor: 4,)
                         ,),
                       SizedBox(height: 100),
                       SizedBox(
@@ -33,7 +35,7 @@ class Home extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(25.0)
                             ),
-                            backgroundColor: Colors.blueGrey,
+                            backgroundColor: appColors.Red,
                             padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                           ),
                           icon: Icon(Icons.alarm, color: Colors.white70),
@@ -54,7 +56,7 @@ class Home extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25.0)
                             ),
-                              backgroundColor: Colors.blue,
+                              backgroundColor: appColors.Orange,
                               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                             ),
                             icon: Icon(Icons.pending_actions_sharp, color: Colors.white70),
@@ -75,7 +77,7 @@ class Home extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(25.0)
                           ),
-                          backgroundColor: Colors.blue,
+                          backgroundColor: appColors.Yellow,
                           padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                         ),
                         icon: Icon(Icons.assignment_add, color: Colors.white70),
@@ -97,7 +99,7 @@ class Home extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(25.0)
                               ),
-                              backgroundColor: Colors.blue
+                              backgroundColor: appColors.Green
                           ),
                           icon: Icon(Icons.format_list_bulleted_add, color: Colors.white70),
                           label: Text('To-Do List'),
@@ -118,7 +120,7 @@ class Home extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(25.0)
                               ),
-                              backgroundColor: Colors.blue
+                              backgroundColor: appColors.Teal
                           ),
                           icon: Icon(Icons.menu_book, color: Colors.white70),
                           label: Text('Journal'),
@@ -130,6 +132,7 @@ class Home extends StatelessWidget {
                             },
                         ),
                       ),
+
                       SizedBox(height: 10),
                       SizedBox(
                         width: 250,
@@ -139,15 +142,14 @@ class Home extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(25.0)
                               ),
-                              backgroundColor: Colors.blue
+                              backgroundColor: appColors.Blue
                           ),
-                          icon: Icon(Icons.psychology_sharp, color: Colors.white70),
-                          label: Text('Moods'),
+                          icon: Icon(Icons.label, color: Colors.white70),
+                          label: Text('Youtube Videos'),
                           onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (BuildContext context) {
-                                  return MoodTracker();
-                                }));
+                            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                              return YoutubeMenuScreen();
+                            }));
                             },
                         ),
                       ),
@@ -160,15 +162,16 @@ class Home extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(25.0)
                               ),
-                              backgroundColor: Colors.blue
+                              backgroundColor: appColors.Lavender
                           ),
-                          icon: Icon(Icons.label, color: Colors.white70),
-                          label: Text('Youtube Videos'),
+                          icon: Icon(Icons.psychology_sharp, color: Colors.white70),
+                          label: Text('Moods'),
                           onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                              return YoutubeMenuScreen();
-                            }));
-                            },
+                            Navigator.of(context).push(MaterialPageRoute(
+                                builder: (BuildContext context) {
+                                  return MoodTracker();
+                                }));
+                          },
                         ),
                       ),
                     ],
