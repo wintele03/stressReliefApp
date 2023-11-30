@@ -18,7 +18,11 @@ class _DeadlinesState extends State<Deadlines> {
       backgroundColor: appColors.Cream,
       appBar: AppBar(
         backgroundColor: appColors.Orange,
-        title: Text('Upcoming deadlines'),
+        title: Text('Upcoming Deadlines',
+          style: TextStyle(
+              color: appColors.Cream
+          ),
+        ),
       ),
       body: Center(
           child: Column(
@@ -31,7 +35,10 @@ class _DeadlinesState extends State<Deadlines> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.Orange
                 ),
-                child: Text('add Deadlines'),
+                child: Text('Add Deadlines',style: TextStyle(
+                  color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return AddDeadLines();
@@ -42,7 +49,10 @@ class _DeadlinesState extends State<Deadlines> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.Orange
                 ),
-                child: Text('see Deadlines'),
+                child: Text('See Deadlines',style: TextStyle(
+                    color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return DeadlinesList();

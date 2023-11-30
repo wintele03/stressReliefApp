@@ -67,11 +67,14 @@ class _AddMoodsState extends State<AddMoods> {
       backgroundColor: appColors.Cream,
       appBar: AppBar(
         backgroundColor: appColors.Lavender,
-        title: Text('log moods: '),
+        title: Text('Log Moods: ', style: TextStyle(
+        color: appColors.Cream
+        ),
+        ),
       ),
       body: DefaultTextStyle(
         style: TextStyle(
-          color: CupertinoColors.label.resolveFrom(context),
+          color: appColors.deepBlue,
           fontSize: 22.0,
         ),
         child: Center(
@@ -81,7 +84,7 @@ class _AddMoodsState extends State<AddMoods> {
            Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Text('Selected activity: ',
+              const Text('Selected Activity: ',
               style: TextStyle(
                 color: appColors.Lavender
               ),
@@ -217,7 +220,7 @@ class _AddMoodsState extends State<AddMoods> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.Lavender,
                 ),
-                child: Text('add mood log',
+                child: Text('Add Mood Log',
                   style: TextStyle(
                     color: appColors.Cream
                   ),

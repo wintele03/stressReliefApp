@@ -21,7 +21,10 @@ class _MoodTrackerState extends State<MoodTracker> {
       backgroundColor: appColors.Cream,
       appBar: AppBar(
         backgroundColor: appColors.Lavender,
-        title: Text('Mood Tracker'),
+        title: Text('Mood Tracker', style: TextStyle(
+            color: appColors.Cream
+        ),
+        ),
       ),
       body: Center(
           child: Column(
@@ -34,7 +37,10 @@ class _MoodTrackerState extends State<MoodTracker> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.Lavender
                 ),
-                child: Text('add moods'),
+                child: Text('Add Moods', style: TextStyle(
+                color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return AddMoods();
@@ -45,7 +51,10 @@ class _MoodTrackerState extends State<MoodTracker> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: appColors.Lavender
                 ),
-                child: Text('see moods'),
+                child: Text('See Moods', style: TextStyle(
+                    color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return MoodsList();
@@ -56,7 +65,10 @@ class _MoodTrackerState extends State<MoodTracker> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.Lavender
                 ),
-                child: Text('moods graph'),
+                child: Text('Moods Graph', style: TextStyle(
+                    color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return moodGraphSelector();

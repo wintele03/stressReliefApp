@@ -39,6 +39,8 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
 
   double _kItemExtent = 32.0;
   List<String> graph = <String>[
+    'All: Moods',
+    'All: Activities',
     'No Activity',
     'Walking/Hiking',
     'Running',
@@ -156,95 +158,109 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                                 style: ElevatedButton.styleFrom(
                                     backgroundColor: appColors.Lavender
                                 ),
-                                child: Text('show selected graph',
+                                child: Text('Show Selected Graph',
                                 style: TextStyle(
                                   color: appColors.Cream
                                 ),
                                 ),
                                 onPressed: () {
                                   switch (_selectedGraph) {
-                                    case 0: //'No Activity',
+                                    case 0: //'All Moods',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.NAtotal, moodLabels, "Moods for: No Activity");
+                                                return Graph(Moods.MoodTotal, moodLabels, "Distribution Of All Moods");
                                               }));
                                       break;
-                                    case 1: //'Walking/Hiking',
+                                    case 1: //'All Activities',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.WHtotal, moodLabels, "Moods for: Walking/Hiking");
+                                                return Graph(Moods.ActTotal, activityLabels, "Distribution Of All Activities");
                                               }));
                                       break;
-                                    case 2: //'Running',
+                                    case 2: //'No Activity',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Rtotal, moodLabels, "Moods for: Running");
+                                                return Graph(Moods.NAtotal, moodLabels, "Moods For: No Activity");
                                               }));
                                       break;
-                                    case 3: //'Swimming',
+                                    case 3: //'Walking/Hiking',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Swtotal, moodLabels, "Moods for: Swimming");
+                                                return Graph(Moods.WHtotal, moodLabels, "Moods For: Walking/Hiking");
                                               }));
                                       break;
-                                    case 4: //'Weight Lifting',
+                                    case 4: //'Running',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.WLtotal, moodLabels, "Moods for: Weight Lifting");
+                                                return Graph(Moods.Rtotal, moodLabels, "Moods For: Running");
                                               }));
                                       break;
-                                    case 5: //'Sports',
+                                    case 5: //'Swimming',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Sptotal, moodLabels, "Moods for: Sports");
+                                                return Graph(Moods.Swtotal, moodLabels, "Moods For: Swimming");
                                               }));
                                       break;
-                                    case 6: //'Happy',
+                                    case 6: //'Weight Lifting',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Htotal, activityLabels, "Activities for: Happy");
+                                                return Graph(Moods.WLtotal, moodLabels, "Moods For: Weight Lifting");
                                               }));
                                       break;
-                                    case 7: //'Sad',
+                                    case 7: //'Sports',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Stotal, activityLabels, "Activities for: Sad");
+                                                return Graph(Moods.Sptotal, moodLabels, "Moods For: Sports");
                                               }));
                                       break;
-                                    case 8: //'Mad',
+                                    case 8: //'Happy',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Mtotal, activityLabels, "Activities for: Mad");
+                                                return Graph(Moods.Htotal, activityLabels, "Activities For: Happy");
                                               }));
                                       break;
-                                    case 9: //'Goofy',
+                                    case 9: //'Sad',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Gtotal, activityLabels, "Activities for: Goofy");
+                                                return Graph(Moods.Stotal, activityLabels, "Activities For: Sad");
                                               }));
                                       break;
-                                    case 10: //'Exhausted',
+                                    case 10: //'Mad',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Etotal, activityLabels, "Activities for: Exhausted");
+                                                return Graph(Moods.Mtotal, activityLabels, "Activities For: Mad");
                                               }));
                                       break;
-                                    case 11: //'Broken',
+                                    case 11: //'Goofy',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.Btotal, activityLabels, "Activities for: Broken");
+                                                return Graph(Moods.Gtotal, activityLabels, "Activities For: Goofy");
+                                              }));
+                                      break;
+                                    case 12: //'Exhausted',
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (BuildContext context) {
+                                                return Graph(Moods.Etotal, activityLabels, "Activities For: Exhausted");
+                                              }));
+                                      break;
+                                    case 13: //'Broken',
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (BuildContext context) {
+                                                return Graph(Moods.Btotal, activityLabels, "Activities For: Broken");
                                               }));
                                       break;
                                   }

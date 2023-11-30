@@ -26,7 +26,7 @@ class _MoodsListState extends State<MoodsList> {
       backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Lavender,
-          title: Text('previous mood logs: ',
+          title: Text('Previous Mood Logs: ',
           style: TextStyle(
             color: appColors.Cream
           ),

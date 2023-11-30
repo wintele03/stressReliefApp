@@ -14,6 +14,8 @@ List<double> Mtotal = [.01,.01,.01,.01,.01,.01];
 List<double> Gtotal = [.01,.01,.01,.01,.01,.01];
 List<double> Etotal = [.01,.01,.01,.01,.01,.01];
 List<double> Btotal = [.01,.01,.01,.01,.01,.01];
+List<double> MoodTotal = [.01,.01,.01,.01,.01,.01];
+List<double> ActTotal = [.01,.01,.01,.01,.01,.01];
   Future<void> getData() async{
 
     NAtotal = [.01,.01,.01,.01,.01,.01];
@@ -191,5 +193,15 @@ List<double> Btotal = [.01,.01,.01,.01,.01,.01];
           }
         }
     );
+    MoodTotal = [sum(Htotal), sum(Stotal), sum(Mtotal), sum(Gtotal), sum(Etotal), sum(Btotal)];
+    ActTotal = [sum(NAtotal), sum(WHtotal), sum(Rtotal), sum(Swtotal), sum(WLtotal), sum(Sptotal)];
+  }
+
+  double sum(List<double> list){
+    double total = 0;
+    for(int i = 0; i < list.length; i++){
+      total += list[i];
+    }
+    return total;
   }
 }

@@ -2,12 +2,12 @@
 
 import 'dart:ui';
 class appColors {
-  static const Color Cream = Color.fromRGBO(245, 240, 230, 1);
+  static const Color Cream = Color.fromRGBO(240, 235, 220, 1);
   static const Color darkCream = Color.fromRGBO(225, 220, 210, .95);
   static const Color Red = Color.fromRGBO(245, 130, 130, 1);
   static const Color darkRed = Color.fromRGBO(235, 90, 90, .9);
   static const Color Orange = Color.fromRGBO(255, 160, 120, 1);
-  static const Color darkOrange = Color.fromRGBO(235, 120, 90, .9);
+  static const Color darkOrange = Color.fromRGBO(225, 105, 80, .9);
   static const Color Yellow = Color.fromRGBO(240, 210, 30, 1);
   static const Color darkYellow = Color.fromRGBO(210, 170, 20, .9);
   static const Color Green = Color.fromRGBO(150, 255, 70,1);

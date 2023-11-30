@@ -21,7 +21,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
       backgroundColor: appColors.Cream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('add deadlines here: '),
+          title: Text('Add Deadlines Here: ', style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
         ),
         body: Center(
             child:Column(children: <Widget>[
@@ -30,7 +33,9 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Time:(24-hour, minute) '
+                      'Time:(24-Hour, Minute) ', style: TextStyle(
+                      color: appColors.darkOrange
+                  ),
                   ),
                   Container(
                     height: 40,
@@ -39,6 +44,11 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                       child:TextField(
                         controller: hourController,
                         keyboardType: TextInputType.datetime,
+                        cursorColor: appColors.darkOrange,
+                        style: TextStyle(
+                          color: appColors.darkOrange
+                        ),
+
                       ),
                     ),
                   ),
@@ -50,6 +60,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         child: TextField(
                           controller: minuteController,
                           keyboardType: TextInputType.datetime,
+                          cursorColor: appColors.darkOrange,
+                          style: TextStyle(
+                              color: appColors.darkOrange
+                          ),
                         ),
                       )
                   )
@@ -59,7 +73,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date: (month, day, year) '
+                      'Date: (Month, Day, Year) ',
+                    style: TextStyle(
+                      color: appColors.darkOrange
+                    ),
                   ),
                   Container(
                     height: 40,
@@ -68,6 +85,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                       child:TextField(
                         controller: monthController,
                         keyboardType: TextInputType.datetime,
+                        cursorColor: appColors.darkOrange,
+                        style: TextStyle(
+                            color: appColors.darkOrange
+                        ),
                       ),
                     ),
                   ),
@@ -79,6 +100,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         child: TextField(
                           controller: dayController,
                           keyboardType: TextInputType.datetime,
+                          cursorColor: appColors.darkOrange,
+                          style: TextStyle(
+                              color: appColors.darkOrange
+                          ),
                         ),
                       )
                   ),
@@ -90,6 +115,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         child: TextField(
                           controller: yearController,
                           keyboardType: TextInputType.datetime,
+                          cursorColor: appColors.darkOrange,
+                          style: TextStyle(
+                              color: appColors.darkOrange
+                          ),
                         ),
                       )
                   )
@@ -99,7 +128,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Deadline name: '
+                      'Deadline Name: ',
+                    style: TextStyle(
+                      color: appColors.darkOrange
+                    ),
                   ),
                   Container(
                     height: 40,
@@ -107,7 +139,10 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                     child: Center(
                       child:TextField(
                         controller: nameController,
-                        keyboardType: TextInputType.name,
+                        keyboardType: TextInputType.name,cursorColor: appColors.darkOrange,
+                        style: TextStyle(
+                            color: appColors.darkOrange
+                        ),
                       ),
                     ),
                   ),
@@ -122,12 +157,18 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                       style: ElevatedButton.styleFrom(
                           backgroundColor: appColors.Orange
                       ),
-                      child: Text('add Deadlines'),
+                      child: Text('Add Deadlines',
+                      style: TextStyle(
+                        color: appColors.Cream
+                      ),
+                      ),
                       onPressed: () {
                         DateTime deadline = DateTime(int.parse(yearController.text),int.parse(monthController.text.toString()), int.parse(dayController.text.toString()), int.parse(hourController.text.toString()), int.parse(minuteController.text.toString()));
                         if (DateTime.now().isBefore(deadline)){
                           //using the database's count, new entries will never write over other entries
                           writeDeadline(deadline, nameController.text);
+                          Navigator.of(context).pop();
+
                         }
                         else{
                           print('deadline must be in the future');

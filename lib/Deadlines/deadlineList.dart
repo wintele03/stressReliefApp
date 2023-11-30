@@ -27,7 +27,10 @@ class _DeadlinesListState extends State<DeadlinesList> {
       backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('upcoming deadlines: '),
+          title: Text('Upcoming Deadlines: ',style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
         ),
         body:
         ListView.builder(
@@ -55,9 +58,7 @@ class _DeadlinesListState extends State<DeadlinesList> {
                             onTap:  () async{
                             setState(() {
                             databaseReference.doc(deadlineList[index].documentID).delete().then((_) {
-                              print('Video successfully deleted!');
                             }).catchError((error) {
-                              print('Error Deleting document: $error');
                             });
 
                             });
@@ -90,7 +91,6 @@ class _DeadlinesListState extends State<DeadlinesList> {
         }
       },
 
-      onError: (e) => print("Error completing: $e"),
 
     );
     setState(() {
