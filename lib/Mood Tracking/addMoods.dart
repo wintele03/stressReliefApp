@@ -206,6 +206,22 @@ class _AddMoodsState extends State<AddMoods> {
               child:TextField(
                 controller: descriptionController,
                 keyboardType: TextInputType.multiline,
+                cursorColor: appColors.Lavender,
+                decoration: InputDecoration(
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: appColors.Lavender
+                    )
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: appColors.Lavender
+                    )
+                  )
+                ),
+                style: TextStyle(
+                  color: appColors.Lavender
+                ),
               ),
             ),
           ),

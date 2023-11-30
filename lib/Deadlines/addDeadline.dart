@@ -8,6 +8,8 @@ class AddDeadLines extends StatefulWidget {
 }
 
 class _AddDeadLinesState extends State<AddDeadLines> {
+  String? _errorText;
+  String? _errorText1;
   final databaseReference = FirebaseFirestore.instance.collection('deadlines');
   TextEditingController hourController = TextEditingController();
   TextEditingController minuteController = TextEditingController();
@@ -45,6 +47,29 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         controller: hourController,
                         keyboardType: TextInputType.datetime,
                         cursorColor: appColors.darkOrange,
+                        decoration: InputDecoration(
+                          errorText: _errorText,
+                            enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                          errorBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                  color: appColors.errorRed
+                              )
+                          ),
+                            focusedErrorBorder: UnderlineInputBorder(
+                            borderSide: BorderSide(
+                                color: appColors.errorRed
+                            )
+                        )
+                        ),
                         style: TextStyle(
                           color: appColors.darkOrange
                         ),
@@ -61,6 +86,29 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                           controller: minuteController,
                           keyboardType: TextInputType.datetime,
                           cursorColor: appColors.darkOrange,
+                          decoration: InputDecoration(
+                              errorText: _errorText,
+                              enabledBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              errorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              ),
+                              focusedErrorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              )
+                          ),
                           style: TextStyle(
                               color: appColors.darkOrange
                           ),
@@ -86,6 +134,29 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         controller: monthController,
                         keyboardType: TextInputType.datetime,
                         cursorColor: appColors.darkOrange,
+                        decoration: InputDecoration(
+                            errorText: _errorText,
+                            enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                            errorBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.errorRed
+                                )
+                            ),
+                            focusedErrorBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.errorRed
+                                )
+                            )
+                        ),
                         style: TextStyle(
                             color: appColors.darkOrange
                         ),
@@ -101,6 +172,29 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                           controller: dayController,
                           keyboardType: TextInputType.datetime,
                           cursorColor: appColors.darkOrange,
+                          decoration: InputDecoration(
+                              errorText: _errorText,
+                              enabledBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              errorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              ),
+                              focusedErrorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              )
+                          ),
                           style: TextStyle(
                               color: appColors.darkOrange
                           ),
@@ -116,6 +210,29 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                           controller: yearController,
                           keyboardType: TextInputType.datetime,
                           cursorColor: appColors.darkOrange,
+                          decoration: InputDecoration(
+                              errorText: _errorText,
+                              enabledBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.Orange
+                                  )
+                              ),
+                              errorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              ),
+                              focusedErrorBorder: UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: appColors.errorRed
+                                  )
+                              )
+                          ),
                           style: TextStyle(
                               color: appColors.darkOrange
                           ),
@@ -135,11 +252,35 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 250,
                     child: Center(
                       child:TextField(
                         controller: nameController,
-                        keyboardType: TextInputType.name,cursorColor: appColors.darkOrange,
+                        keyboardType: TextInputType.name,
+                        cursorColor: appColors.darkOrange,
+                        decoration: InputDecoration(
+                          errorText: _errorText1,
+                            enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: appColors.Orange
+                                )
+                            ),
+                          errorBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                  color: appColors.errorRed
+                              )
+                          ),
+                          focusedErrorBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                  color: appColors.errorRed
+                              )
+                        )
+                        ),
                         style: TextStyle(
                             color: appColors.darkOrange
                         ),
@@ -172,6 +313,12 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                         }
                         else{
                           print('deadline must be in the future');
+                          setState(() {
+                            _errorText = ' ';
+                            _errorText1 = '         Deadline Must Be In The Future';
+
+                          });
+
                         }
                       },
                     ),
