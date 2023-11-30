@@ -155,6 +155,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
                         }
                         allVideos.remove(index);
                         removeFromDatabase(index);
+                        fetchVideosFromDatabase();
                         });
                     },
                   ),

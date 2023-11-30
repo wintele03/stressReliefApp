@@ -1,16 +1,16 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
+//import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/cupertino.dart';
+import 'dart:math';
 
 class HomeworkAssignments extends StatefulWidget {
-  @override
-  _HomeworkAssignmentsState createState() => _HomeworkAssignmentsState();
+  @override  _HomeworkAssignmentsState createState() => _HomeworkAssignmentsState();
 }
 
+
 class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
-  final Future<FirebaseApp> _fbApp = Firebase.initializeApp();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +22,7 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
               children: <Widget> [
                 Padding (
                   padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                  child: Text('Homework Assignments', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black), textScaleFactor: 4, textAlign: TextAlign.center,)
+                  child: Text("Homework Assignments", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black), textScaleFactor: 4,)
                   ,),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -31,35 +31,23 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
                   child: Text ('Add Homework Assignments'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return AddHomework();
+                    return addHomework();
                     }));
                   },
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                      primary: Colors.blue
-                ),
-                child: Text ("View Homework Assignments"),
-                onPressed: () {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                    return HomeworkAssignmentsList();
-                  }));
-                },
-              )
-            ],
-          )
-        ),
-      );
-    }
-  }
-
-class AddHomework extends StatefulWidget {
-  @override
-  _AddHomeworkState createState() => _AddHomeworkState();
+                )
+              ],
+            )
+          ),
+        );
+      }
 }
 
-class _AddHomeworkState extends State<AddHomework> {
-  final databaseReference = FirebaseFirestore.instance.collection('Homework_Assignments');
+class addHomework extends StatefulWidget {
+  @override
+  _addHomeworkState createState() => _addHomeworkState();
+}
+
+class _addHomeworkState extends State<addHomework> {
   TextEditingController nameController = TextEditingController();
   TextEditingController hourController = TextEditingController();
   TextEditingController minuteController = TextEditingController();
@@ -108,7 +96,7 @@ class _AddHomeworkState extends State<AddHomework> {
                     child: Center(
                       child: TextField(
                         controller: hourController,
-                        keyboardType: TextInputType.datetime,
+                        keyboardType: TextInputType.number,
                       ),
                     ),
                   ),
@@ -119,7 +107,7 @@ class _AddHomeworkState extends State<AddHomework> {
                       child: Center(
                         child: TextField(
                           controller: minuteController,
-                          keyboardType: TextInputType.datetime,
+                          keyboardType: TextInputType.number,
                         ),
                       )
                   )
@@ -137,7 +125,7 @@ class _AddHomeworkState extends State<AddHomework> {
                     child: Center(
                       child: TextField(
                         controller: monthController,
-                        keyboardType: TextInputType.datetime,
+                        keyboardType: TextInputType.number,
                       ),
                     ),
                   ),
@@ -148,7 +136,7 @@ class _AddHomeworkState extends State<AddHomework> {
                     child: Center(
                       child: TextField(
                         controller: dayController,
-                        keyboardType: TextInputType.datetime,
+                        keyboardType: TextInputType.number,
                       ),
                     ),
                   ),
@@ -159,7 +147,7 @@ class _AddHomeworkState extends State<AddHomework> {
                       child: Center(
                         child: TextField(
                           controller: yearController,
-                          keyboardType: TextInputType.datetime,
+                          keyboardType: TextInputType.number,
                         ),
                       )
                   )
@@ -174,90 +162,31 @@ class _AddHomeworkState extends State<AddHomework> {
                       ),
                       child: Text('Add Homework Assignment'),
                       onPressed: () {
-                        DateTime homeworkAssignment = DateTime(int.parse(yearController.text),int.parse(monthController.text.toString()), int.parse(dayController.text.toString()), int.parse(hourController.text.toString()), int.parse(minuteController.text.toString()));
-                        if (DateTime.now().isBefore(homeworkAssignment)) {
-                          writeHomeworkAssignment(homeworkAssignment, nameController.text);
-                        }
-                        else {
-                          print ("Due date for homework assignment must be in the future");
-                        }
-                        },
+                        print(hourController.text);
+                        print(minuteController.text);
+                        print(monthController.text);
+                        print(dayController.text);
+                        print(yearController.text);
+                      },
                     ),
                   ]
-                )
-              ],
-            )
+              )
+            ],)
         )
     );
   }
 
-  void writeHomeworkAssignment(DateTime dueDate, String assignmentName) {
-    final data = {"Due Date": dueDate.toString(), "Assignment Name": assignmentName};
+ /* void viewHomeworkAssignments(DateTime dueDate, String assignmentName) {
+    final data = {"Due Date" : dueDate.toString(), "Assignment Name": assignmentName};
     databaseReference.add(data);
   }
 }
 
-class HomeworkAssignmentsList extends StatefulWidget {
+class ViewHomeworkAssignments extends StatefulWidget {
   @override
-  _HomeworkAssignmentsListState createState() => _HomeworkAssignmentsListState();
+  _ViewHomeworkAssignmentsState createState() => _ViewHomeworkAssignmentsState();
 }
 
-class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
-  final databaseReference = FirebaseFirestore.instance.collection('Homework Assignments');
-  List<HomeworkAssignment> homeworkAssignmentsList = [];
-
-  @override
-  void initState() {
-    getHomeworkAssignments();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text('Homework Assignments Due: '),
-        ),
-        body:
-        ListView.builder(
-            shrinkWrap: true,
-            padding: EdgeInsets.all(8.0),
-            itemCount: homeworkAssignmentsList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return Card(
-                  child: Column(
-                      children: <Widget>[
-                        ListTile(
-                            title: Text(
-                                homeworkAssignmentsList[index].assignmentName),
-                            subtitle: Text(
-                                homeworkAssignmentsList[index].dueDate)
-                        )
-                      ]
-                  )
-              );
-            }
-        )
-    );
-  }
-
-  Future<void> getHomeworkAssignments() async {
-    homeworkAssignmentsList.clear();
-    await FirebaseFirestore.instance.collection("Homework_Assignments").get().then(
-          (querySnapshot) {
-        for (var docSnapshot in querySnapshot.docs) {
-          homeworkAssignmentsList.add(HomeworkAssignment(docSnapshot.get('Assignment Name').toString(), docSnapshot.get('Due Date').toString()));
-
-        }
-      },
-      onError: (e) => print("Error completing: $e"),
-    );
-    setState(() {});
-  }
-}
-
-class HomeworkAssignment {
-  String assignmentName;
-  String dueDate;
-
-  HomeworkAssignment(this.assignmentName,this.dueDate);
+class _ViewHomeworkAssignmentsState extends State<HomeworkAssignments> {
+  final databaseReference = FirebaseFirestore.instance.collection('')*/
 }

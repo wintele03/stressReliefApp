@@ -1,7 +1,11 @@
 
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+
+import 'package:firstapp/Colors.dart';
+
 
 import 'addDeadline.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -18,7 +22,9 @@ class _DeadlinesState extends State<Deadlines> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
+        backgroundColor: appColors.Orange,
         title: Text('Upcoming deadlines'),
       ),
       body: Center(
@@ -26,11 +32,11 @@ class _DeadlinesState extends State<Deadlines> {
             children: <Widget>[
               Padding(
                 padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green), textScaleFactor: 4,)
+                child: Text("Deadlines",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.Orange), textScaleFactor: 4,)
                 ,),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    backgroundColor: appColors.Orange
                 ),
                 child: Text('add Deadlines'),
                 onPressed: () {
@@ -41,7 +47,7 @@ class _DeadlinesState extends State<Deadlines> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.green
+                    backgroundColor: appColors.Orange
                 ),
                 child: Text('see Deadlines'),
                 onPressed: () {

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 
 class AddDeadLines extends StatefulWidget {
@@ -17,7 +18,9 @@ class _AddDeadLinesState extends State<AddDeadLines> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
         appBar: AppBar(
+          backgroundColor: appColors.Orange,
           title: Text('add deadlines here: '),
         ),
         body: Center(
@@ -117,7 +120,7 @@ class _AddDeadLinesState extends State<AddDeadLines> {
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          primary: Colors.green
+                          backgroundColor: appColors.Orange
                       ),
                       child: Text('add Deadlines'),
                       onPressed: () {
