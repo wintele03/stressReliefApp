@@ -1,4 +1,5 @@
 
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'moodData.dart';
@@ -68,7 +69,7 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                     .bottom,
               ),
               // Provide a background color for the popup.
-              color: CupertinoColors.systemBackground.resolveFrom(context),
+              color: appColors.Cream,
               // Use a SafeArea widget to avoid system overlaps.
               child: SafeArea(
                 top: false,
@@ -81,12 +82,18 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
     @override
     Widget build(BuildContext context) {
       return Scaffold(
+        backgroundColor: appColors.Cream,
           appBar: AppBar(
-            title: Text('log moods: '),
+            backgroundColor: appColors.Lavender,
+            title: Text('Mood Graphs: ',
+            style: TextStyle(
+              color: appColors.Cream
+            ),
+            ),
           ),
           body: DefaultTextStyle(
               style: TextStyle(
-                color: CupertinoColors.label.resolveFrom(context),
+                color: appColors.Lavender,
                 fontSize: 22.0,
               ),
               child: Center(
@@ -98,11 +105,13 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                           children: <Widget>[
                             const Text('Selected Graph: '),
                             CupertinoButton(
+
                               padding: EdgeInsets.zero,
                               // Display a CupertinoPicker with list of fruits.
                               onPressed: () =>
                                   _showDialog(
                                     CupertinoPicker(
+                                      backgroundColor: appColors.Cream,
                                       magnification: 1.22,
                                       squeeze: 1.2,
                                       useMagnifier: true,
@@ -122,7 +131,10 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                                       List<Widget>.generate(
                                           graph.length, (int index) {
                                         return Center(
-                                            child: Text(graph[index]));
+                                            child: Text(graph[index],
+                                            style: TextStyle(
+                                              color: appColors.Lavender
+                                            ),));
                                       }),
                                     ),
                                   ),
@@ -131,6 +143,7 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                                 graph[_selectedGraph],
                                 style: const TextStyle(
                                   fontSize: 22.0,
+                                  color: appColors.Lavender
                                 ),
                               ),
                             ),
@@ -141,16 +154,20 @@ class _moodGraphSelectorState extends State<moodGraphSelector> {
                             children: [
                               ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                    primary: Colors.green
+                                    backgroundColor: appColors.Lavender
                                 ),
-                                child: Text('show selected graph'),
+                                child: Text('show selected graph',
+                                style: TextStyle(
+                                  color: appColors.Cream
+                                ),
+                                ),
                                 onPressed: () {
                                   switch (_selectedGraph) {
                                     case 0: //'No Activity',
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
                                               builder: (BuildContext context) {
-                                                return Graph(Moods.NAtotal, moodLabels, "Moods for: No Activities");
+                                                return Graph(Moods.NAtotal, moodLabels, "Moods for: No Activity");
                                               }));
                                       break;
                                     case 1: //'Walking/Hiking',
