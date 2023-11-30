@@ -1,0 +1,195 @@
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class moodData {
+List<double> NAtotal = [.1,.1,.1,.1,.1,.1];
+List<double> WHtotal = [.1,.1,.1,.1,.1,.1];
+List<double> Rtotal = [.1,.1,.1,.1,.1,.1];
+List<double> Swtotal = [.1,.1,.1,.1,.1,.1];
+List<double> WLtotal = [.1,.1,.1,.1,.1,.1];
+List<double> Sptotal = [.1,.1,.1,.1,.1,.1];
+List<double> Htotal = [.1,.1,.1,.1,.1,.1];
+List<double> Stotal = [.1,.1,.1,.1,.1,.1];
+List<double> Mtotal = [.1,.1,.1,.1,.1,.1];
+List<double> Gtotal = [.1,.1,.1,.1,.1,.1];
+List<double> Etotal = [.1,.1,.1,.1,.1,.1];
+List<double> Btotal = [.1,.1,.1,.1,.1,.1];
+  Future<void> getData() async{
+
+    NAtotal = [.1,.1,.1,.1,.1,.1];
+    WHtotal = [.1,.1,.1,.1,.1,.1];
+    Rtotal = [.1,.1,.1,.1,.1,.1];
+    Swtotal = [.1,.1,.1,.1,.1,.1];
+    WLtotal = [.1,.1,.1,.1,.1,.1];
+    Sptotal = [.1,.1,.1,.1,.1,.1];
+    Htotal = [.1,.1,.1,.1,.1,.1];
+    Stotal = [.1,.1,.1,.1,.1,.1];
+    Mtotal = [.1,.1,.1,.1,.1,.1];
+    Gtotal = [.1,.1,.1,.1,.1,.1];
+    Etotal = [.1,.1,.1,.1,.1,.1];
+    Btotal = [.1,.1,.1,.1,.1,.1];
+
+    await FirebaseFirestore.instance.collection("moods").get().then(
+            (querySnapshot) {
+          for (var docSnapshot in querySnapshot.docs) {
+            if (docSnapshot.get("activity") == "No Activity") {
+              if (docSnapshot.get("mood") == "Happy") {
+                NAtotal[0]++;
+                Htotal[0]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                NAtotal[1]++;
+                Stotal[0]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                NAtotal[2]++;
+                Mtotal[0]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                NAtotal[3]++;
+                Gtotal[0]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                NAtotal[4]++;
+                Etotal[0]++;
+              }
+              else {
+                NAtotal[5]++;
+                Btotal[0]++;
+              }
+            }
+            else if (docSnapshot.get("activity") == "Walking/Hiking") {
+              if (docSnapshot.get("mood") == "Happy") {
+                WHtotal[0]++;
+                Htotal[1]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                WHtotal[1]++;
+                Stotal[1]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                WHtotal[2]++;
+                Mtotal[1]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                WHtotal[3]++;
+                Gtotal[1]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                WHtotal[4]++;
+                Etotal[1]++;
+              }
+              else {
+                WHtotal[5]++;
+                Btotal[1]++;
+              }
+            }
+            else if (docSnapshot.get("activity") == "Running") {
+              if (docSnapshot.get("mood") == "Happy") {
+                Rtotal[0]++;
+                Htotal[2]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                Rtotal[1]++;
+                Stotal[2]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                Rtotal[2]++;
+                Mtotal[2]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                Rtotal[3]++;
+                Gtotal[2]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                Rtotal[4]++;
+                Etotal[2]++;
+              }
+              else {
+                Rtotal[5]++;
+                Btotal[2]++;
+              }
+            }
+            else if (docSnapshot.get("activity") == "Swimming") {
+              if (docSnapshot.get("mood") == "Happy") {
+                Swtotal[0]++;
+                Htotal[3]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                Swtotal[1]++;
+                Stotal[3]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                Swtotal[2]++;
+                Mtotal[3]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                Swtotal[3]++;
+                Gtotal[3]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                Swtotal[4]++;
+                Etotal[3]++;
+              }
+              else {
+                Swtotal[5]++;
+                Btotal[3]++;
+              }
+            }
+            else if (docSnapshot.get("activity") == "Weight Lifting") {
+              if (docSnapshot.get("mood") == "Happy") {
+                WLtotal[0]++;
+                Htotal[4]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                WLtotal[1]++;
+                Stotal[4]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                WLtotal[2]++;
+                Mtotal[4]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                WLtotal[3]++;
+                Gtotal[4]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                WLtotal[4]++;
+                Etotal[4]++;
+              }
+              else {
+                WLtotal[5]++;
+                Btotal[4]++;
+              }
+            }
+            else {
+              if (docSnapshot.get("mood") == "Happy") {
+                Sptotal[0]++;
+                Htotal[5]++;
+              }
+              else if (docSnapshot.get("mood") == "Sad") {
+                Sptotal[1]++;
+                Stotal[5]++;
+              }
+              else if (docSnapshot.get("mood") == "Mad") {
+                Sptotal[2]++;
+                Mtotal[5]++;
+              }
+              else if (docSnapshot.get("mood") == "Goofy") {
+                Sptotal[3]++;
+                Gtotal[5]++;
+              }
+              else if (docSnapshot.get("mood") == "Exhausted") {
+                Sptotal[4]++;
+                Etotal[5]++;
+              }
+              else {
+                Sptotal[5]++;
+                Btotal[5]++;
+              }
+            }
+          }
+        }
+    );
+  }
+}
