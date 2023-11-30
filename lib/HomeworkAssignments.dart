@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 //import 'package:firebase_database/firebase_database.dart';
@@ -14,21 +15,26 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
           appBar: AppBar(
-            title: Text("Homework Assignments"),
+            backgroundColor: appColors.Yellow,
+            title: Text("Homework Assignments", style: TextStyle(
+              color: appColors.deepBlue
+            ),
+            ),
           ),
           body: Center (
             child: Column (
               children: <Widget> [
-                Padding (
-                  padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                  child: Text("Homework Assignments", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black), textScaleFactor: 4,)
-                  ,),
+                SizedBox(height: 30),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      primary: Colors.blue
+                      backgroundColor: appColors.Yellow
                   ),
-                  child: Text ('Add Homework Assignments'),
+                  child: Text ('Add Homework Assignments', style: TextStyle(
+                    color: appColors.deepBlue
+                  ),
+                  ),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return addHomework();

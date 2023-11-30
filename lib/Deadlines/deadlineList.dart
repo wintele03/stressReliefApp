@@ -53,7 +53,7 @@ class _DeadlinesListState extends State<DeadlinesList> {
                           ),),
                         trailing: Icon(
                         Icons.delete,
-                        color: appColors.Orange,
+                        color: appColors.darkOrange,
                         ),
                             onTap:  () async{
                             setState(() {
@@ -64,7 +64,6 @@ class _DeadlinesListState extends State<DeadlinesList> {
                             });
                             await getDeadlines();
                             }
-
 
 
 

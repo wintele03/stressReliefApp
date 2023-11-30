@@ -19,42 +19,44 @@ class Home extends StatelessWidget {
         home: Builder(
             builder: (context) => Scaffold(
               backgroundColor: appColors.Cream,
+              appBar: AppBar(
+                backgroundColor: appColors.darkCream,
+              ),
               body: Center(
                   child: Column(
                     children: <Widget>[
                       Padding(
-                        padding: EdgeInsets.only(top: 100.0, bottom: 20.0),
-                        child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.darkBlue), textScaleFactor: 4,)
+                        padding: EdgeInsets.only(top: 50.0, bottom: 30.0),
+                        child: Text("Stress Free",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.darkBlue), textScaleFactor: 4,)
                         ,),
-                      SizedBox(height: 100),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25.0)
-                            ),
-                            backgroundColor: appColors.Red,
-                            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(25.0)
+                              ),
+                              backgroundColor: appColors.Red
                           ),
-                          icon: Icon(Icons.alarm, color: appColors.deepBlue),
-                          label: Text('Alarms', style:
-                            TextStyle(
+                          icon: Icon(Icons.label, color: appColors.deepBlue),
+                          label: Text('Youtube Videos', style:
+                          TextStyle(
                               color: appColors.deepBlue
-                            ),
                           ),
-                            onPressed: () {
-                              Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                                return AlarmApp();
-                              }));
-                            },
+                          ),
+                          onPressed: () {
+                            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                              return YoutubeMenuScreen();
+                            }));
+                          },
                         ),
                       ),
-                      SizedBox(height: 10),
+
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
@@ -76,10 +78,10 @@ class Home extends StatelessWidget {
                               }
                         ),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           shape: RoundedRectangleBorder(
@@ -102,10 +104,10 @@ class Home extends StatelessWidget {
                         },
                       ),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                         child: ElevatedButton.icon (
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
@@ -127,10 +129,10 @@ class Home extends StatelessWidget {
                             },
                         ),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
@@ -139,7 +141,7 @@ class Home extends StatelessWidget {
                               backgroundColor: appColors.Teal
                           ),
                           icon: Icon(Icons.menu_book, color: appColors.deepBlue),
-                          label: Text('Journal', style:
+                          label: Text('Journal and Drawing', style:
                           TextStyle(
                               color: appColors.deepBlue
                           ),
@@ -153,34 +155,35 @@ class Home extends StatelessWidget {
                         ),
                       ),
 
-                      SizedBox(height: 10),
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 60,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25.0)
-                              ),
-                              backgroundColor: appColors.Blue
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(25.0)
+                            ),
+                            backgroundColor: appColors.Blue,
+                            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                           ),
-                          icon: Icon(Icons.label, color: appColors.deepBlue),
-                          label: Text('Youtube Videos', style:
+                          icon: Icon(Icons.alarm, color: appColors.deepBlue),
+                          label: Text('Alarms', style:
                           TextStyle(
                               color: appColors.deepBlue
                           ),
                           ),
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                              return YoutubeMenuScreen();
+                              return AlarmApp();
                             }));
-                            },
+                          },
                         ),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 50,
+                        height: 70,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(

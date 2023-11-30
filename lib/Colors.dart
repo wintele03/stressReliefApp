@@ -8,11 +8,11 @@ class appColors {
   static const Color darkRed = Color.fromRGBO(235, 90, 90, .9);
   static const Color Orange = Color.fromRGBO(255, 160, 120, 1);
   static const Color darkOrange = Color.fromRGBO(225, 105, 80, .9);
-  static const Color Yellow = Color.fromRGBO(240, 210, 30, 1);
-  static const Color darkYellow = Color.fromRGBO(210, 170, 20, .9);
-  static const Color Green = Color.fromRGBO(150, 255, 70,1);
+  static const Color Yellow = Color.fromRGBO(250, 230, 90, 1);
+  static const Color darkYellow = Color.fromRGBO(230, 210, 70, .9);
+  static const Color Green = Color.fromRGBO(170, 255, 170,1);
   static const Color darkGreen = Color.fromRGBO(80, 235, 40, .9);
-  static const Color Teal = Color.fromRGBO(100, 245,210, 1);
+  static const Color Teal = Color.fromRGBO(150, 255,230, 1);
   static const Color darkTeal = Color.fromRGBO(70, 225, 190, .9);
   static const Color Blue = Color.fromRGBO(160, 180,255, 1);
   static const Color darkBlue = Color.fromRGBO(130, 150, 250, .9);
