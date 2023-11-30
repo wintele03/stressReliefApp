@@ -203,7 +203,8 @@ class HomeworkAssignmentsList extends StatefulWidget {
 }
 
 class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
-  final databaseReference = FirebaseFirestore.instance.collection('Homework Assignments');
+  final databaseReference = FirebaseFirestore.instance.collection(
+      'Homework Assignments');
   List<HomeworkAssignment> homeworkAssignmentsList = [];
 
   @override
@@ -227,10 +228,23 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                            title: Text(
-                                homeworkAssignmentsList[index].assignmentName),
-                            subtitle: Text(
-                                homeworkAssignmentsList[index].dueDate)
+                          title: Text(
+                              homeworkAssignmentsList[index].assignmentName),
+                          subtitle: Text(
+                              homeworkAssignmentsList[index].dueDate),
+                          trailing: Icon(
+                            Icons.delete,
+                            color: Colors.blue,
+                          ),
+                          onTap: ()  {
+                            setState(() {
+                              print(homeworkAssignmentsList[index].documentID);
+                              removeAssignmentFromDatabase(index);
+                              getHomeworkAssignments();
+                            });
+                            /*setState(() {
+                            });*/
+                          },
                         )
                       ]
                   )
@@ -242,22 +256,32 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
 
   Future<void> getHomeworkAssignments() async {
     homeworkAssignmentsList.clear();
-    await FirebaseFirestore.instance.collection("Homework_Assignments").get().then(
+    await FirebaseFirestore.instance.collection("Homework_Assignments")
+        .get()
+        .then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          homeworkAssignmentsList.add(HomeworkAssignment(docSnapshot.get('Assignment Name').toString(), docSnapshot.get('Due Date').toString()));
-
+          homeworkAssignmentsList.add(HomeworkAssignment(
+              docSnapshot.get('Assignment Name').toString(),
+              docSnapshot.get('Due Date').toString(),
+              docSnapshot.id));
         }
       },
-      onError: (e) => print("Error completing: $e"),
     );
     setState(() {});
+  }
+
+  void removeAssignmentFromDatabase(int index) {
+    FirebaseFirestore.instance.collection('Homework_Assignments').doc(homeworkAssignmentsList[index].documentID).delete().then((_) {
+      print('Video successfully deleted!');
+    });
   }
 }
 
 class HomeworkAssignment {
   String assignmentName;
   String dueDate;
+  String documentID;
 
-  HomeworkAssignment(this.assignmentName,this.dueDate);
+  HomeworkAssignment(this.assignmentName,this.dueDate, this.documentID);
 }
