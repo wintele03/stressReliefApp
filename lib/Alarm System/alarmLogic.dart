@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Alarm%20System/RepeatAlarm.dart';
 
 class Alarm {
   int hour;
@@ -14,5 +15,6 @@ void addAlarm(int hour, int minutes) {
   databaseReference.add({
     'hour': hour.toString(),
     'minute': minutes.toString(),
+    'repeat': selectedDays.toString(),
   });
 }

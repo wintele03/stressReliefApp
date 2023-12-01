@@ -4,6 +4,7 @@ import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import 'alarmLogic.dart';
+import 'RepeatAlarm.dart';
 
 class CreateNewAlarm extends StatefulWidget {
   @override
@@ -94,11 +95,22 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                 },
               ),
             ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue
+              ),
+              child: Text('Repeat'),
+              onPressed: (){
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (BuildContext context){
+                      return RepeatAlarm();
+                    }
+                ));
+              },
+            )
           ],
         ),
       ),
     );
   }
-
-
 }
