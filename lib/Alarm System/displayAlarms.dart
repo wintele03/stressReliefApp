@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firstapp/Alarm%20System/alarmLogic.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 
 class DisplayAlarms extends StatefulWidget {
@@ -18,8 +19,13 @@ class _DisplayAlarms extends State<DisplayAlarms> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.darkCream,
         appBar: AppBar(
-          title: Text('All Available Alarms: '),
+          backgroundColor: appColors.Blue,
+          title: Text('All Available Alarms: ', style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
         ),
         body:
         ListView.builder(
@@ -32,9 +38,15 @@ class _DisplayAlarms extends State<DisplayAlarms> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
+                          tileColor: appColors.Cream,
+                          trailing: Icon(Icons.delete,
+                            color: appColors.darkBlue,
+                          ),
+                          title: Text(alarms[index], style: TextStyle(
+                              color: appColors.deepBlue
+                          ),
 
-                          trailing: Icon(Icons.delete),
-                          title: Text(alarms[index]),
+                  ),
 
                         )
                       ]

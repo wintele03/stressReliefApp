@@ -1,6 +1,7 @@
 import 'dart:core';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'createAlarm.dart';
 import 'displayAlarms.dart';
@@ -17,8 +18,13 @@ class _AlarmApp extends State<AlarmApp> {
     const title = 'All Alarms';
 
       return Scaffold(
+        backgroundColor: appColors.Cream,
         appBar: AppBar(
-          title: const Text(title),
+          backgroundColor: appColors.Blue,
+          title: const Text(title, style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
           centerTitle: true,
         ),
         body: Center(
@@ -26,9 +32,12 @@ class _AlarmApp extends State<AlarmApp> {
             children: <Widget>[
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue
+                  backgroundColor: appColors.Blue
                 ),
-                child: Text('Display Your Alarms'),
+                child: Text('Display Your Alarms', style: TextStyle(
+                  color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return DisplayAlarms();
@@ -45,12 +54,15 @@ class _AlarmApp extends State<AlarmApp> {
         floatingActionButtonLocation:
         FloatingActionButtonLocation.centerFloat,
         floatingActionButton: FloatingActionButton(
+          backgroundColor: appColors.Blue,
           onPressed: () {
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
               return CreateNewAlarm();
             }));
           },
-          child: const Icon(Icons.add),
+          child: const Icon(Icons.add,
+          color: appColors.Cream,
+          ),
         ),
       );
   }

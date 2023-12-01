@@ -1,5 +1,6 @@
 import 'dart:core';
 
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import 'alarmLogic.dart';
@@ -18,8 +19,13 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
-        title: const Text('Information for new Alarm'),
+        backgroundColor: appColors.Blue,
+        title: const Text('Information for new Alarm', style: TextStyle(
+            color: appColors.Cream
+        ),
+        ),
         centerTitle: true,
       ),
       body: Center(
@@ -28,12 +34,15 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                SizedBox(
+                  height: 100,
+                ),
                 Container(
                   height: 40,
                   width: 60,
                   decoration: BoxDecoration(
                       shape: BoxShape.rectangle,
-                      color: Colors.blue,
+                      color: appColors.Blue,
                       borderRadius: BorderRadius.circular(11)
                   ),
                   child: Center(
@@ -50,7 +59,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                   width: 60,
                   decoration: BoxDecoration(
                       shape: BoxShape.rectangle,
-                      color: Colors.blue,
+                      color: appColors.Blue,
                       borderRadius: BorderRadius.circular(11)
                   ),
                   child: Center(
@@ -66,7 +75,10 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
             Container(
               margin: const EdgeInsets.all(25),
               child: TextButton(
-                child: const Text('Make New Alarm',),
+                child: const Text('Make New Alarm',
+                style: TextStyle(
+                  color: appColors.darkBlue
+                ),),
                 onPressed: () {
                   // Converts the time into an Int
                   int hour = int.parse(hourController.text);
