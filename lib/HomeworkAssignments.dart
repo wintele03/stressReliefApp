@@ -49,9 +49,11 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      primary: Colors.blue
+                      backgroundColor: appColors.Yellow
                 ),
-                child: Text ("View Homework Assignments"),
+                child: Text ("View Homework Assignments", style: TextStyle(
+                    color: appColors.deepBlue
+                ),),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return HomeworkAssignmentsList();
@@ -247,8 +249,16 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.darkCream,
         appBar: AppBar(
-          title: Text('Homework Assignments Due: '),
+          iconTheme: IconThemeData(
+            color: appColors.deepBlue
+          ),
+          backgroundColor: appColors.Yellow,
+          title: Text('Homework Assignments Due: ', style: TextStyle(
+              color: appColors.deepBlue
+          ),
+          ),
         ),
         body:
         ListView.builder(
@@ -260,13 +270,19 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
+                          tileColor: appColors.Cream,
                           title: Text(
-                              homeworkAssignmentsList[index].assignmentName),
+                              homeworkAssignmentsList[index].assignmentName, style: TextStyle(
+                              color: appColors.deepBlue
+                          ),),
                           subtitle: Text(
-                              homeworkAssignmentsList[index].dueDate),
+                              homeworkAssignmentsList[index].dueDate, style: TextStyle(
+                              color: appColors.deepBlue
+                          ),
+                          ),
                           trailing: Icon(
                             Icons.delete,
-                            color: Colors.blue,
+                            color: appColors.deepBlue,
                           ),
                           onTap: ()  {
                             setState(() {
