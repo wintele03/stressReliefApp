@@ -16,7 +16,7 @@ class appColors {
   static const Color Teal = Color.fromRGBO(150, 255,230, 1);
   static const Color darkTeal = Color.fromRGBO(70, 225, 190, .9);
   static const Color Blue = Color.fromRGBO(160, 180,255, 1);
-  static const Color darkBlue = Color.fromRGBO(130, 150, 250, .9);
+  static const Color darkBlue = Color.fromRGBO(30, 100, 240, .9);
   static const Color Lavender = Color.fromRGBO(220, 155, 246, 1);
   static const Color lightLavender = Color.fromRGBO(250, 185, 255, 1);
 

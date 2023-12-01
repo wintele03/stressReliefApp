@@ -97,7 +97,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue
+                backgroundColor: appColors.Blue
               ),
               child: Text('Repeat'),
               onPressed: (){

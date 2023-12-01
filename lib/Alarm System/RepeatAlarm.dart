@@ -1,4 +1,5 @@
 import 'package:firstapp/Alarm%20System/alarmLogic.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -107,15 +108,21 @@ class _RepeatAlarm extends State<RepeatAlarm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
-        title: Text('Repeat Alarm for Weekdays'),
+        backgroundColor: appColors.Blue,
+        title: Text('Repeat Alarm for Weekdays', style: TextStyle(
+            color: appColors.Cream
+        ),),
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             'Select Weekdays for Alarm:',
-            style: const TextStyle(fontSize: 20), //textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20,
+              color: appColors.darkBlue
+            ), //textAlign: TextAlign.center,
           ),
           SizedBox(height: 10),
           Wrap(
@@ -132,13 +139,13 @@ class _RepeatAlarm extends State<RepeatAlarm> {
                 child: Container(
                   padding: EdgeInsets.all(8.0),
                   decoration: BoxDecoration(
-                    color: selectedDays[index] ? Colors.blue : Colors.green,
+                    color: selectedDays[index] ? appColors.darkBlue : appColors.Blue,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   child: Text(
                     _getDayShortName(day),
                     style: TextStyle(
-                      color: Colors.white,
+                      color: appColors.Cream,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -148,12 +155,19 @@ class _RepeatAlarm extends State<RepeatAlarm> {
           ),
           SizedBox(height: 20),
           ElevatedButton(
-            child: Text('Save Repeat'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: appColors.darkBlue
+            ),
+            child: Text('Save Repeat', style: TextStyle(
+                color: appColors.Cream
+            ),
+            ),
+
             onPressed: (){
               _scheduleRepeatingAlarm();
               Navigator.pop(context);
               addRepeat();
-            }
+            },
           ),
         ],
       ),
