@@ -1,3 +1,4 @@
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/journalEntry.dart';
 //import 'package:firstapp/subjectLine.dart';
 import 'package:flutter/material.dart';
@@ -16,10 +17,14 @@ class MyJournalPageState extends State<MyJournalPage> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold (
+    return Scaffold (
+      backgroundColor: appColors.Cream,
         appBar: AppBar(
-          title: Text('MyJournalApp'),
+          backgroundColor: appColors.darkTeal,
+          title: Text('MyJournalApp', style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
           centerTitle: true,
         ),
         body: Center(
@@ -31,7 +36,7 @@ class MyJournalPageState extends State<MyJournalPage> {
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.cyan
+                    backgroundColor: appColors.darkTeal
                   ),
                   child: Text('Submit Entry'),
                   onPressed: () {
@@ -48,8 +53,7 @@ class MyJournalPageState extends State<MyJournalPage> {
               ]
           )
         )
-      )
-    );
+      );
   }
 
   addEntry(String message) {
