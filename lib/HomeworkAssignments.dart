@@ -17,6 +17,9 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
     return Scaffold(
       backgroundColor: appColors.Cream,
           appBar: AppBar(
+            iconTheme: IconThemeData(
+              color: appColors.deepBlue
+            ),
             backgroundColor: appColors.Yellow,
             title: Text("Homework Assignments", style: TextStyle(
               color: appColors.deepBlue
@@ -64,8 +67,16 @@ class _addHomeworkState extends State<addHomework> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
         appBar: AppBar(
-          title: Text('Add Homework Assignments'),
+          backgroundColor: appColors.Yellow,
+          iconTheme: IconThemeData(
+            color: appColors.deepBlue,
+          ),
+          title: Text('Add Homework Assignments', style: TextStyle(
+              color: appColors.deepBlue
+          ),
+          ),
         ),
 
         body: Center(
@@ -75,7 +86,9 @@ class _addHomeworkState extends State<addHomework> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Title of Homework Assignment: '
+                      'Title of Homework Assignment: ', style: TextStyle(
+                      color: appColors.deepBlue
+                  ),
                   ),
                   Container(
                     height: 40,
@@ -94,7 +107,9 @@ class _addHomeworkState extends State<addHomework> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Time (00:00): '
+                      'Time (00:00): ', style: TextStyle(
+                      color: appColors.deepBlue
+                  ),
                   ),
                   Container(
                     height: 40,
@@ -123,7 +138,9 @@ class _addHomeworkState extends State<addHomework> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date (MM/DD/YYYY): '
+                      'Date (MM/DD/YYYY): ', style: TextStyle(
+                      color: appColors.deepBlue
+                  ),
                   ),
                   Container(
                     height: 40,
@@ -159,14 +176,20 @@ class _addHomeworkState extends State<addHomework> {
                   )
                 ],
               ),
+              SizedBox(
+                height: 25,
+              ),
               Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          primary: Colors.blue
+                          backgroundColor: appColors.Yellow
                       ),
-                      child: Text('Add Homework Assignment'),
+                      child: Text('Add Homework Assignment', style: TextStyle(
+                          color: appColors.deepBlue
+                      ),
+                      ),
                       onPressed: () {
                         print(hourController.text);
                         print(minuteController.text);
