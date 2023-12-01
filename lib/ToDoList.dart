@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 //import 'package:firebase_database/firebase_database.dart';
@@ -13,21 +14,28 @@ class _ToDoListState extends State<ToDoList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       appBar: AppBar(
-        title: Text("To-Do List"),
+        backgroundColor: appColors.darkGreen,
+        title: Text("To-Do List", style: TextStyle(
+            color: appColors.Cream
+        ),
+        ),
       ),
       body: Center (
           child: Column (
             children: <Widget> [
-              Padding (
-                padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                child: Text("To-Do List", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black), textScaleFactor: 4,)
-                ,),
+              SizedBox(
+                height: 50,
+              ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    primary: Colors.blue
+                    backgroundColor: appColors.darkGreen
                 ),
-                child: Text ('Add Task'),
+                child: Text ('Add Task', style: TextStyle(
+                    color: appColors.Cream
+                ),
+                ),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                     return addTask();
@@ -55,8 +63,13 @@ class _addTaskState extends State<addTask> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
         appBar: AppBar(
-          title: Text('To-Do List: Add a Task'),
+          backgroundColor: appColors.darkGreen,
+          title: Text('To-Do List: Add a Task', style: TextStyle(
+              color: appColors.Cream
+          ),
+          ),
         ),
 
         body: Center(
@@ -66,7 +79,10 @@ class _addTaskState extends State<addTask> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Title of Task: '
+                      'Title of Task: ', style: TextStyle(
+                      color: appColors.deepGreen
+                  ),
+
                   ),
                   Container(
                     height: 40,
@@ -85,7 +101,9 @@ class _addTaskState extends State<addTask> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date (MM/DD/YYYY): '
+                      'Date (MM/DD/YYYY): ', style: TextStyle(
+                      color: appColors.deepGreen
+                  ),
                   ),
                   Container(
                     height: 40,
@@ -121,14 +139,20 @@ class _addTaskState extends State<addTask> {
                   )
                 ],
               ),
+              SizedBox(
+                height: 20,
+              ),
               Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          primary: Colors.blue
+                          backgroundColor: appColors.darkGreen
                       ),
-                      child: Text('Add Task to To-Do List'),
+                      child: Text('Add Task to To-Do List', style: TextStyle(
+                          color: appColors.Cream
+                      ),
+                      ),
                       onPressed: () {
                         print(monthController.text);
                         print(dayController.text);

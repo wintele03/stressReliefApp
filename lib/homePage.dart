@@ -183,7 +183,7 @@ class Home extends StatelessWidget {
                       SizedBox(height: 15),
                       SizedBox(
                         width: 250,
-                        height: 70,
+                        height: 60,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
