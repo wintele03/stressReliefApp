@@ -57,33 +57,7 @@ class Home extends StatelessWidget {
                         padding: EdgeInsets.only(top: 100.0, bottom: 20.0),
                         child: Text("StressFree!",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.darkBlue), textScaleFactor: 4,)
                         ,),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue
-                        ),
-                        child: Text('Alarm'),
-                        onPressed: () {
-                          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                            return AlarmApp();
-                          }));
-                        },
-                      ),
-
-        ElevatedButton(
-    style: ElevatedButton.styleFrom(
-    primary: Colors.green
-    ),
-    child: Text('Deadlines'),
-    onPressed: () {
-      Navigator.of(context).push(
-          MaterialPageRoute(builder: (BuildContext context) {
-            return Deadlines();
-          }));
-    }
-    ),
-
-                      ElevatedButton(
-                      SizedBox(height: 100),
+              SizedBox(height: 100),
                       SizedBox(
                         width: 250,
                         height: 50,
@@ -232,7 +206,7 @@ class Home extends StatelessWidget {
                         ),
                       ),
 
-                      )],
+                      ],
                   )
               ),
             )
