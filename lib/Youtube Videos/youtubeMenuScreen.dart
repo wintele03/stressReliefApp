@@ -1,3 +1,4 @@
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/Youtube%20Videos/videoData.dart';
 import 'package:firstapp/Youtube%20Videos/youtubeAddVideos.dart';
 import 'package:firstapp/Youtube%20Videos/youtubeFavoritesTab.dart';
@@ -26,12 +27,12 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> with TickerProviderSta
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_sharp, color: Colors.white),
+          icon: Icon(Icons.arrow_back_sharp, color: appColors.Cream),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text("Youtube Videos"),
         centerTitle: true,
-        backgroundColor: Colors.red,
+        backgroundColor: appColors.darkRed,
       ),
       body: DefaultTabController(
         length: 3,
@@ -42,6 +43,7 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> with TickerProviderSta
               width: double.infinity,
             ),
             Scaffold(
+              backgroundColor: appColors.darkCream,
               bottomNavigationBar: Padding(
                 padding: EdgeInsets.only(bottom: 15),
                 child: TabBar(
@@ -51,9 +53,9 @@ class _YoutubeMenuScreen extends State<YoutubeMenuScreen> with TickerProviderSta
                     Tab(icon: Icon(Icons.thumb_up_alt),),
                     Tab(icon: Icon(Icons.add),),
                   ],
-                  labelColor: Colors.red,
+                  labelColor: appColors.Red,
                   indicator: UnderlineTabIndicator(
-                    borderSide: BorderSide(color: Colors.red, width: 4.0),
+                    borderSide: BorderSide(color: appColors.Red, width: 4.0),
                     insets: EdgeInsets.only(bottom: 44),
                   ),
                   unselectedLabelColor: Colors.grey,

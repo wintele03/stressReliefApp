@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/Youtube%20Videos/videoData.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
@@ -58,6 +59,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       floatingActionButton: null,
       body: StreamBuilder(
         stream: FirebaseFirestore.instance.collection('YoutubeVideos').snapshots(),
@@ -102,7 +104,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
                 allVideos[index].title,
                 style: TextStyle(
                   fontSize: 16.0,
-                  color: Colors.black,
+                  color: appColors.deepBlue,
                 ),
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:firstapp/Youtube%20Videos/videoData.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
@@ -18,6 +19,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       floatingActionButton: null,
       body: StreamBuilder(
           stream: FirebaseFirestore.instance.collection('YoutubeVideos').snapshots(),
@@ -62,7 +64,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
                 favoritesVideos[index].title,
                 style: TextStyle(
                   fontSize: 16.0,
-                  color: Colors.black,
+                  color: appColors.deepBlue,
                 ),
               ),
             ),
@@ -77,7 +79,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
                   child: IconButton(
                     icon: Icon(
                       favoritesVideos[index].iconTrueOrFalse ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
-                      color: Colors.red,
+                      color: appColors.Red,
                       size: 20.0,
                     ),
                     onPressed: () {

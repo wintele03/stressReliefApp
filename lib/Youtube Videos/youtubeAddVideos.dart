@@ -1,3 +1,4 @@
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'videoData.dart';
 
@@ -16,6 +17,7 @@ class _YoutubeAddVideos extends State<YoutubeAddVideos> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Cream,
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
@@ -56,7 +58,7 @@ class _YoutubeAddVideos extends State<YoutubeAddVideos> {
                   tabController.animateTo(0);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red
+                  backgroundColor: appColors.darkRed
                 ),
                 child: Text('Add Video'),
             ),
