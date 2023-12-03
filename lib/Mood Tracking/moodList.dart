@@ -67,10 +67,10 @@ class _MoodsListState extends State<MoodsList> {
 
   Future<void> getMoodLogs() async {
     moodList.clear();
-    await FirebaseFirestore.instance.collection("moods").get().then(
+    await FirebaseFirestore.instance.collection("moods").orderBy('date', descending: true).get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          moodList.add(moodLog(docSnapshot.get('description').toString(), docSnapshot.get('date').toString(), docSnapshot.get('mood').toString(), docSnapshot.get('activity').toString()));
+          moodList.add(moodLog(docSnapshot.get('description').toString(), docSnapshot.get('date', ).toString(), docSnapshot.get('mood').toString(), docSnapshot.get('activity').toString()));
 
         }
       },

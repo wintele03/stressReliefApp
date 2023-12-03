@@ -82,7 +82,7 @@ class _DeadlinesListState extends State<DeadlinesList> {
 
   Future<void> getDeadlines() async {
     deadlineList.clear();
-    await FirebaseFirestore.instance.collection("deadlines").get().then(
+    await FirebaseFirestore.instance.collection("deadlines").orderBy('date').get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           deadlineList.add(Deadline(docSnapshot.get('name').toString(), docSnapshot.get('date').toString(), docSnapshot.id.toString()));
