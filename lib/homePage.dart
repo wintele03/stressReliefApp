@@ -70,7 +70,7 @@ class Home extends StatelessWidget {
                               ),
                               backgroundColor: appColors.Red
                           ),
-                          icon: Icon(Icons.label, color: appColors.deepBlue),
+                          icon: Icon(Icons.play_circle_outline_rounded, color: appColors.deepBlue),
                           label: Text('Youtube Videos', style:
                           TextStyle(
                               color: appColors.deepBlue
