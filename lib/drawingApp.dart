@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
 import 'package:scribble/scribble.dart';
@@ -54,18 +55,15 @@ class _HomePageState extends State<DrawingApp> {
   }
 
   Future<void> _saveImage(BuildContext context) async {
+    _addDrawing(notifier.currentSketch);
     final image = await notifier.renderImage();
-    DateTime currentTime = DateTime.now();
-    late String currentDate = (currentTime.month.toString() + " / " + currentTime.day.toString() + " / " + currentTime.year.toString());
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(currentDate),
+        title: Text(_getCurrentDate()),
         content: Image.memory(image.buffer.asUint8List()),
       ),
     );
-
-    print(image.toString());
   }
 
   Widget _buildStrokeToolbar(BuildContext context) {
@@ -271,4 +269,23 @@ class _HomePageState extends State<DrawingApp> {
       child: const Icon(Icons.save)
     );
   }
+
+  void _addDrawing(Sketch sketch) {
+
+    String s = sketch.toJson().toString();
+
+    final data = ({
+      "title": _getCurrentDate(),
+      "text": s
+    });
+
+    FirebaseFirestore.instance.collection("Drawings").add(data);
+  }
+}
+
+String _getCurrentDate() {
+  DateTime now = DateTime.now();
+  String date = now.month.toString() + " / " + now.day.toString() + " / " + now.year.toString();
+
+  return date;
 }
