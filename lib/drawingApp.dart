@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
@@ -272,7 +274,9 @@ class _HomePageState extends State<DrawingApp> {
 
   void _addDrawing(Sketch sketch) {
 
-    String s = sketch.toJson().toString();
+    //String s = sketch.toJson().toString();
+
+    String s = json.encode(sketch.toJson()).toString();
 
     final data = ({
       "title": _getCurrentDate(),

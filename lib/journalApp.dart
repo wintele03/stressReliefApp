@@ -18,7 +18,7 @@ class _MyJournalAppState extends State<MyJournalApp> {
     return Scaffold(
         backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
         appBar: AppBar(
-          title: Text('My Journals'),
+          title: Text('My Journals & Drawings'),
           centerTitle: true,
         ),
         body: Center(

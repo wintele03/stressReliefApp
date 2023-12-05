@@ -4,14 +4,11 @@ import 'package:flutter/material.dart';
 class DisplayJournal extends StatefulWidget {
 
   const DisplayJournal(this.displayedJournal);
-
   final JournalEntry displayedJournal;
 
   @override
   _DisplayJournalState createState() => _DisplayJournalState();
 }
-
-
 
 class _DisplayJournalState extends State<DisplayJournal> {
 

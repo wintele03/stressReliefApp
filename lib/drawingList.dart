@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firstapp/displayDrawing.dart';
 import 'package:flutter/material.dart';
+import 'package:scribble/scribble.dart';
 
 class DrawingList extends StatefulWidget {
   @override
@@ -11,17 +14,17 @@ class _DrawingListState extends State<DrawingList> {
   final databaseReference = FirebaseFirestore.instance.collection('Drawings');
 
   List<String> entryList = [];
+  List<String> titleList = [];
   List<String> entryIDs = [];
 
   @override
   void initState() {
     super.initState();
-    getJournalEntries();
+    getDrawings();
   }
 
   @override
-  Widget build(BuildContext context){
-
+  Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
           title: Text('Your past Drawings: '),
@@ -30,33 +33,33 @@ class _DrawingListState extends State<DrawingList> {
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
-            itemCount: entryList.length,
+            itemCount: titleList.length,
             itemBuilder: (BuildContext context, int i) {
               return Card(
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          title: Text(entryList[i]),
+                          title: Text(titleList[i]),
                         ),
                         Row(
                           children: <TextButton>[
                             TextButton(
                                 child: const Text('View'),
-                                onPressed: () {/*
+                                onPressed: () {
                                   Navigator.of(context).push(MaterialPageRoute(
                                       builder: (BuildContext context) {
-                                        return DisplayDrawing(entryList[i]);
+                                        return DisplayDrawing(_getSketch(entryList[i]), titleList[i]);
                                       })
                                   );
-                                  */
                                 }
                             ),
 
                             TextButton(
                                 child: const Text('Delete'),
                                 onPressed: () {
-                                  FirebaseFirestore.instance.collection("Drawings").doc(entryIDs[i]).delete();
-                                  getJournalEntries();
+                                  FirebaseFirestore.instance.collection(
+                                      "Drawings").doc(entryIDs[i]).delete();
+                                  getDrawings();
                                 }
                             ),
                           ],
@@ -69,24 +72,29 @@ class _DrawingListState extends State<DrawingList> {
         )
 
     );
-
   }
 
 
-  Future<void> getJournalEntries() async {
+  Future<void> getDrawings() async {
     entryList.clear();
     await FirebaseFirestore.instance.collection("Drawings").get().then(
           (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          entryList.add(docSnapshot.get('title').toString());
+          entryList.add(docSnapshot.get('text').toString());
+          titleList.add(docSnapshot.get('title').toString());
           entryIDs.add(docSnapshot.id.toString());
         }
       },
       onError: (e) => print("Error completing: $e"),
     );
-    setState(() {
-    });
+    setState(() {});
   }
 
+  Sketch _getSketch(String drawing) {
+    Map<String, dynamic> drawingMap = json.decode(drawing) as Map<String, dynamic>;
 
+    Sketch scribbleSketch = Sketch.fromJson(drawingMap);
+
+    return scribbleSketch;
+  }
 }
