@@ -1,9 +1,9 @@
 import 'dart:convert';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
 import 'package:scribble/scribble.dart';
+import 'package:firstapp/Colors.dart';
 
 class DrawingApp extends StatefulWidget {
   final String title = "Scribble";
@@ -25,7 +25,9 @@ class _HomePageState extends State<DrawingApp> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text(widget.title, style: TextStyle(color: Colors.grey)),
+        backgroundColor: appColors.Teal,
+        centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: SizedBox(

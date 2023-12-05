@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firstapp/displayDrawing.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:scribble/scribble.dart';
 
@@ -26,8 +27,11 @@ class _DrawingListState extends State<DrawingList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        backgroundColor: appColors.darkMode,
         appBar: AppBar(
-          title: Text('Your past Drawings: '),
+          title: Text('Your past Drawings: ', style: TextStyle(color: Colors.grey)),
+          backgroundColor: appColors.Teal,
+          centerTitle: true,
         ),
         body: ListView.builder(
 
@@ -36,10 +40,11 @@ class _DrawingListState extends State<DrawingList> {
             itemCount: titleList.length,
             itemBuilder: (BuildContext context, int i) {
               return Card(
+                  color: Color.fromRGBO(50, 50, 80, 1.0),
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          title: Text(titleList[i]),
+                          title: Text(titleList[i], style: TextStyle(color: Colors.white)),
                         ),
                         Row(
                           children: <TextButton>[

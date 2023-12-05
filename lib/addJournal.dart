@@ -3,6 +3,7 @@ import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'journalApp.dart';
+import 'package:firstapp/Colors.dart';
 
 class MyJournalPage extends StatefulWidget {
   @override
@@ -17,9 +18,10 @@ class _MyJournalPageState extends State<MyJournalPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
+      backgroundColor: appColors.darkMode,
       appBar: AppBar(
-        title: Text('My Journals'),
+        title: Text('My Journals', style: TextStyle(color: Colors.grey)),
+        backgroundColor: appColors.Teal,
         centerTitle: true,
       ),
       body: Center(
