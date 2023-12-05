@@ -1,5 +1,6 @@
 import 'package:firstapp/Journal%20Entries/journalEntry.dart';
 import 'package:flutter/material.dart';
+import 'package:firstapp/Colors.dart';
 
 class DisplayJournal extends StatefulWidget {
 
@@ -15,9 +16,11 @@ class _DisplayJournalState extends State<DisplayJournal> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
+        backgroundColor: appColors.darkMode,
         appBar: AppBar(
-          title: Text('Journal Entry'),
+          title: Text('Journal Entry', style: TextStyle(color: Colors.grey)),
+          backgroundColor: appColors.Teal,
+          centerTitle: true,
         ),
         body: Center(
           child: Column(

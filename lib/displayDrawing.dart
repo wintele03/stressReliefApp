@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scribble/scribble.dart';
+import 'package:firstapp/Colors.dart';
 
 class DisplayDrawing extends StatefulWidget {
 
@@ -24,9 +25,11 @@ class _DisplayDrawingState extends State<DisplayDrawing> {
     _displayImage(context);
 
     return Scaffold(
-        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
+        backgroundColor: appColors.darkMode,
         appBar: AppBar(
-          title: Text('Drawing'),
+          title: Text('Drawing', style: TextStyle(color: Colors.grey)),
+          backgroundColor: appColors.Teal,
+          centerTitle: true,
         ),
         body: Center(
           child: SizedBox(

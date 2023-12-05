@@ -1,5 +1,6 @@
 import 'package:firstapp/Journal%20Entries/journalEntry.dart';
 import 'package:firstapp/Journal%20Entries/subjectLine.dart';
+import 'package:firstapp/Colors.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'displayJournal.dart';
@@ -23,9 +24,11 @@ class _JournalListState extends State<JournalList> {
   Widget build(BuildContext context){
 
     return Scaffold(
-        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
+        backgroundColor: appColors.darkMode,
         appBar: AppBar(
-          title: Text('Your past Journal Entries: '),
+          title: Text('Your past Journal Entries: ', style: TextStyle(color: Colors.grey)),
+          backgroundColor: appColors.Teal,
+          centerTitle: true,
         ),
         body: ListView.builder(
 
