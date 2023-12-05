@@ -71,6 +71,8 @@ class JournalEntry {
     return _entryText;
   }
 
+  //add to main
+
 
   /* setEntryText
 
