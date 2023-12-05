@@ -63,4 +63,5 @@ flutter {
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:30.1.0')
     implementation 'com.android.support:multidex:1.0.3'
+    implementation "com.google.firebase:firebase-messaging:23.3.1"
 }
