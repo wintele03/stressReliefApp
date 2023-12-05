@@ -152,7 +152,7 @@ class Home extends StatelessWidget {
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (BuildContext context) {
-                                  return MyJournalPage();
+                                  return MyJournalApp();
                                 }));
                             },
                         ),
