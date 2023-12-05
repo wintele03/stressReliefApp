@@ -3,6 +3,7 @@ import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 class HomeworkAssignmentsList extends StatefulWidget {
   @override
@@ -94,7 +95,7 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
 
   void removeAssignmentFromDatabase(int index) {
     FirebaseFirestore.instance.collection('Homework_Assignments').doc(homeworkAssignmentsList[index].documentID).delete().then((_) {
-      print('Video successfully deleted!');
+      print('Homework Assignment Deleted');
     });
   }
 }

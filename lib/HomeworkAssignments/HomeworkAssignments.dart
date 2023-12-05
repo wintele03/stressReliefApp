@@ -59,7 +59,7 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
                     return HomeworkAssignmentsList();
                   }));
                 },
-              )
+              ),
             ],
           )
         ),
