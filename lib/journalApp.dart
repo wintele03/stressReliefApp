@@ -4,6 +4,7 @@ import 'package:firstapp/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:firstapp/addJournal.dart';
 import 'package:firstapp/journalList.dart';
+import 'package:firstapp/Colors.dart';
 
 class MyJournalApp extends StatefulWidget {
   @override
@@ -15,9 +16,10 @@ class _MyJournalAppState extends State<MyJournalApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
+        backgroundColor: appColors.darkMode,
         appBar: AppBar(
-          title: Text('My Journals & Drawings'),
+          title: Text('My Journals & Drawings', style: TextStyle(color: Colors.grey)),
+          backgroundColor: appColors.Teal,
           centerTitle: true,
         ),
         body: Center(

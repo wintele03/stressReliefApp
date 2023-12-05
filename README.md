@@ -1,27 +1,38 @@
-# stressfree
-
+# Stress Free
 This project is an application for users to use when they are stressed.
 TODO: add more description
 
 
-## Features: 
+## Features:
+ - Youtube Videos
+ - Dealine tracker
+ - Homework Assignment tracker
+ - To-Do List tracker
+ - Journaling
+ - Drawing
+ - Setting Alarms
+ - Mood tracker
 
- - TODO
 
-
-## Why is this useful?: 
-
- - TODO
+## Why is this useful?:
+ - It is a helpful tool for a busy person needing to managing their stress.
+ - A person is able to keep track of deadlines and tasks as well as set alarms.
+ - They can also journal to de-stress and keep track of how they're feeling.
 
 
 ## Authors
- - Carter E 
- - Jared M 
- - Kaitlyn D
- - Lily W 
- - Star F
+ - Carter E. 
+ - Jared M. 
+ - Kaitlyn D.
+ - Lily W. 
+ - Star F.
 
-
+## References
+ - https://github.umn.edu/CS-3541-Fall-2023
+ - https://api.flutter.dev/flutter/material/CheckboxListTile-class.html
+ - https://www.geeksforgeeks.org/flutter-building-an-alarm-clock-app/3:16
+ - https://bitbucket.org/bo-bleyl/bleyl-dev-demo/src/master/views/video_screen.dart
+ - https://pub.dev/packages/scribble
 
 
 

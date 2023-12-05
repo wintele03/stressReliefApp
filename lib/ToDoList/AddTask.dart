@@ -1,60 +1,16 @@
 import 'dart:core';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firstapp/Colors.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-//import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/cupertino.dart';
 
-class ToDoList extends StatefulWidget {
-  @override  _ToDoListState createState() => _ToDoListState();
-}
-
-
-class _ToDoListState extends State<ToDoList> {
+class AddTask extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: appColors.Cream,
-      appBar: AppBar(
-        backgroundColor: appColors.darkGreen,
-        title: Text("To-Do List", style: TextStyle(
-            color: appColors.Cream
-        ),
-        ),
-      ),
-      body: Center (
-          child: Column (
-            children: <Widget> [
-              SizedBox(
-                height: 50,
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: appColors.darkGreen
-                ),
-                child: Text ('Add Task', style: TextStyle(
-                    color: appColors.Cream
-                ),
-                ),
-                onPressed: () {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                    return addTask();
-                  }));
-                },
-              )
-            ],
-          )
-      ),
-    );
-  }
+  _AddTaskState createState() => _AddTaskState();
 }
 
-class addTask extends StatefulWidget {
-  @override
-  _addTaskState createState() => _addTaskState();
-}
-
-class _addTaskState extends State<addTask> {
+class _AddTaskState extends State<AddTask> {
+  final databaseReference = FirebaseFirestore.instance.collection('To-Do_List');
   TextEditingController nameController = TextEditingController();
   TextEditingController monthController = TextEditingController();
   TextEditingController dayController = TextEditingController();
@@ -63,10 +19,10 @@ class _addTaskState extends State<addTask> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Cream,
+        backgroundColor: appColors.Cream,
         appBar: AppBar(
           backgroundColor: appColors.darkGreen,
-          title: Text('To-Do List: Add a Task', style: TextStyle(
+          title: Text('Add a Task', style: TextStyle(
               color: appColors.Cream
           ),
           ),
@@ -79,7 +35,7 @@ class _addTaskState extends State<addTask> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Title of Task: ', style: TextStyle(
+                    'Name of Task: ', style: TextStyle(
                       color: appColors.deepGreen
                   ),
 
@@ -101,7 +57,7 @@ class _addTaskState extends State<addTask> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                      'Date (MM/DD/YYYY): ', style: TextStyle(
+                    'Date (MM/DD/YYYY): ', style: TextStyle(
                       color: appColors.deepGreen
                   ),
                   ),
@@ -111,7 +67,7 @@ class _addTaskState extends State<addTask> {
                     child: Center(
                       child: TextField(
                         controller: monthController,
-                        keyboardType: TextInputType.number,
+                        keyboardType: TextInputType.datetime,
                       ),
                     ),
                   ),
@@ -133,7 +89,7 @@ class _addTaskState extends State<addTask> {
                       child: Center(
                         child: TextField(
                           controller: yearController,
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.datetime,
                         ),
                       )
                   )
@@ -149,14 +105,18 @@ class _addTaskState extends State<addTask> {
                       style: ElevatedButton.styleFrom(
                           backgroundColor: appColors.darkGreen
                       ),
-                      child: Text('Add Task to To-Do List', style: TextStyle(
+                      child: Text('Add Task to Your To-Do List', style: TextStyle(
                           color: appColors.Cream
                       ),
                       ),
                       onPressed: () {
-                        print(monthController.text);
-                        print(dayController.text);
-                        print(yearController.text);
+                        DateTime Task = DateTime(int.parse(yearController.text),int.parse(monthController.text.toString()), int.parse(dayController.text.toString()));
+                        if (DateTime.now().isBefore(Task)) {
+                          writeToDoList(Task, nameController.text);
+                        }
+                        else {
+                          print ("Due date for task must be in the future");
+                        }
                       },
                     ),
                   ]
@@ -165,4 +125,10 @@ class _addTaskState extends State<addTask> {
         )
     );
   }
+
+  void writeToDoList(DateTime taskDueDate, String taskName) {
+    final data = {"Task Due Date": taskDueDate.toString(), "Task Name": taskName};
+    databaseReference.add(data);
+  }
+
 }

@@ -4,14 +4,11 @@ import 'package:firstapp/Youtube%20Videos/youtubeMenuScreen.dart';
 import 'package:firstapp/journalApp.dart';
 import 'package:firstapp/Mood%20Tracking/moodTracker.dart';
 import 'Alarm System/alarmApp.dart';
-import 'HomeworkAssignments.dart';
-import 'ToDoList.dart';
+import 'HomeworkAssignments/HomeworkAssignments.dart';
+import 'ToDoList/ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'Deadlines/Deadline.dart';
 import 'NotificationService.dart';
-
-
-
 
 class Home extends StatelessWidget {
   @override
