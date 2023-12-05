@@ -42,7 +42,7 @@ class _TaskListState extends State<TaskList> {
               return Card(
                   child: Column(
                       children: <Widget>[
-                        ListTile(
+                        CheckboxListTile(
                           tileColor: appColors.Cream,
                           title: Text(
                             taskList[index].taskName, style: TextStyle(
@@ -53,19 +53,27 @@ class _TaskListState extends State<TaskList> {
                               color: appColors.darkGreen
                           ),
                           ),
-                          trailing: Icon(
-                            Icons.delete,
+                          controlAffinity:
+                          ListTileControlAffinity.leading,
+                          value: taskList[index]._checked,
+                          onChanged: (bool? value) {
+                            setState(() {
+                              taskList[index]._checked = value;
+                            });
+                          },
+                          activeColor: appColors.darkGreen,
+                          checkColor: appColors.Cream,
+                          secondary: IconButton(
+                            icon: Icon(Icons.delete),
                             color: appColors.darkGreen,
-                          ),
-                          onTap: ()  {
+                          onPressed: ()  {
                             setState(() {
                               print(taskList[index].documentID);
                               removeTaskFromDatabase(index);
                               getTasks();
                             });
-                            /*setState(() {
-                            });*/
                           },
+                        ),
                         )
                       ]
                   )
@@ -103,6 +111,7 @@ class Task {
   String taskName;
   String taskDueDate;
   String documentID;
+  bool? _checked = false;
 
   Task(this.taskName,this.taskDueDate, this.documentID);
 }

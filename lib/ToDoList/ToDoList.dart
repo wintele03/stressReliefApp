@@ -46,7 +46,7 @@ class _ToDoListState extends State<ToDoList> {
                 style: ElevatedButton.styleFrom(
                     backgroundColor: appColors.darkGreen
                 ),
-                child: Text ("View To Do List", style: TextStyle(
+                child: Text ("View To-Do List", style: TextStyle(
                     color: appColors.Cream
                 ),),
                 onPressed: () {
