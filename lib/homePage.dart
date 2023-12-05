@@ -8,38 +8,10 @@ import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'Deadlines/Deadline.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:firstapp/main.dart';
-import 'package:flutter/material.dart';
-import 'package:firstapp/journalApp.dart';
-import 'Alarm System/alarmApp.dart';
-import 'HomeworkAssignments.dart';
-import 'ToDoList.dart';
-import 'Youtube Videos/youtubeVideoApp.dart';
-import 'NotificationService.dart';
 
 
 
 class Home extends StatelessWidget {
-
-  void initState() {
-    LocalNotificationService.initialize();
-    BuildContext? context;
-    LocalNotificationService.messageListener(context!);
-    FirebaseMessaging.onBackgroundMessage(backgroundHandler);
-    FirebaseMessaging.instance.getInitialMessage().then((message){
-      print("Initial Message ${message.toString()}");
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen((event) {
-      print("Message on App opened ${event.toString()}");
-    });
-    FirebaseMessaging.onMessage.listen((event) {
-      print("Message when it is in termination mode ${event.toString()}");
-      if (event.notification != null) {
-        LocalNotificationService.display(event);
-      }
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +30,7 @@ class Home extends StatelessWidget {
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(top: 50.0, bottom: 30.0),
-                        child: Text("Stress Free",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.darkBlue), textScaleFactor: 4,)
+                        child: Text("Stress Free",style: const TextStyle(fontWeight: FontWeight.bold, color: appColors.deepBlue), textScaleFactor: 4,)
                         ,),
                       SizedBox(
                         width: 250,
