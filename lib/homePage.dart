@@ -8,11 +8,12 @@ import 'HomeworkAssignments.dart';
 import 'ToDoList.dart';
 import 'package:flutter/material.dart';
 import 'Deadlines/Deadline.dart';
+import 'NotificationService.dart';
+
 
 
 
 class Home extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -157,7 +158,6 @@ class Home extends StatelessWidget {
                             },
                         ),
                       ),
-
                       SizedBox(height: 15),
                       SizedBox(
                         width: 250,
@@ -207,6 +207,13 @@ class Home extends StatelessWidget {
                                 }));
                           },
                         ),
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white
+                        ),
+                        child: Text('Show Notification'),
+                        onPressed: () => LocalNotificationService().triggerNotification(),
                       ),
                     ],
                   )
