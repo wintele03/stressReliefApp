@@ -7,6 +7,8 @@ class Subject {
 
   late String _entrySubject;
 
+  //add to main
+
 
   /* Constructor
 

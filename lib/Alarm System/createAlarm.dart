@@ -78,7 +78,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
               child: TextButton(
                 child: const Text('Make New Alarm',
                 style: TextStyle(
-                  color: appColors.darkBlue
+                  color: appColors.Blue
                 ),),
                 onPressed: () {
                   // Converts the time into an Int

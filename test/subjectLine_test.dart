@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:firstapp/subjectLine.dart';
+import 'package:firstapp/Journal%20Entries/subjectLine.dart';
 
 void main() {
   String subject = "myJournal";
