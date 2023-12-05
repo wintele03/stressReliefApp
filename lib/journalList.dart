@@ -34,10 +34,11 @@ class _JournalListState extends State<JournalList> {
             itemCount: entryList.length,
             itemBuilder: (BuildContext context, int i) {
               return Card(
+                  color: Color.fromRGBO(50, 50, 80, 1.0),
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          title: Text(entryList[i].getEntrySubject().getSubject()),
+                          title: Text(entryList[i].getEntrySubject().getSubject(), style: TextStyle(color: Colors.white)),
                         ),
                         Row(
                           children: <TextButton>[

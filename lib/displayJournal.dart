@@ -36,13 +36,13 @@ class _DisplayJournalState extends State<DisplayJournal> {
               Padding(
                 padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
                 child: Text(
-                  _getTime(widget.displayedJournal.getEntryDate()), style: const TextStyle(fontWeight: FontWeight.normal, color: Colors.grey), textScaleFactor: 1,
+                  _getTime(widget.displayedJournal.getEntryDate()), style: const TextStyle(fontWeight: FontWeight.normal, color: Color.fromRGBO(160, 160, 200, 1.0)), textScaleFactor: 1,
                 ),
               ),
 
               Column(
                 children: <Text>[
-                  Text(widget.displayedJournal.getEntryText(), style: const TextStyle(fontWeight: FontWeight.normal, color: Colors.black), textScaleFactor: 1),
+                  Text(widget.displayedJournal.getEntryText(), style: const TextStyle(fontWeight: FontWeight.normal, color: Colors.white), textScaleFactor: 1),
                 ]
               )
             ],

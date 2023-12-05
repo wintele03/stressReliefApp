@@ -33,15 +33,22 @@ class _MyJournalPageState extends State<MyJournalPage> {
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
                 hintText: 'Enter a Subject:',
+                hintStyle: TextStyle(
+                  color: Colors.white,
+                )
               ),
                 controller: getSubject,
-                keyboardType: TextInputType.text
+                keyboardType: TextInputType.text,
+                maxLines: 1
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 10),
             TextFormField(
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Enter some text here:',
+                  border: OutlineInputBorder(),
+                  hintText: 'Enter some text here:',
+                  hintStyle: TextStyle(
+                    color: Colors.white,
+                  )
               ),
               controller: getText,
               keyboardType: TextInputType.multiline,
@@ -73,7 +80,7 @@ class _MyJournalPageState extends State<MyJournalPage> {
     String subjectText = subject;
 
     if(subject.isEmpty && subjectText.isEmpty) {
-      subjectText = now.month.toString() + " " + now.day.toString() + " " + now.year.toString();
+      subjectText = now.month.toString() + " / " + now.day.toString() + " / " + now.year.toString();
     }
 
     s.setSubject(subjectText);
