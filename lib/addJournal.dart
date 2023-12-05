@@ -17,6 +17,7 @@ class _MyJournalPageState extends State<MyJournalPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
       appBar: AppBar(
         title: Text('My Journals'),
         centerTitle: true,

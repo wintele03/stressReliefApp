@@ -1,4 +1,5 @@
 import 'package:firstapp/drawingApp.dart';
+import 'package:firstapp/drawingList.dart';
 import 'package:flutter/material.dart';
 import 'package:firstapp/addJournal.dart';
 import 'package:firstapp/journalList.dart';
@@ -14,6 +15,7 @@ class _MyJournalAppState extends State<MyJournalApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
         appBar: AppBar(
           title: Text('My Journals'),
           centerTitle: true,
@@ -69,6 +71,21 @@ class _MyJournalAppState extends State<MyJournalApp> {
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (BuildContext context) {
                             return DrawingApp();
+                          }));
+                    }
+                ),
+
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.cyan
+                    ),
+
+                    child: Text('Past Drawings'),
+
+                    onPressed: () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (BuildContext context) {
+                            return DrawingList();
                           }));
                     }
                 ),

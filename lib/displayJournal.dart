@@ -18,6 +18,7 @@ class _DisplayJournalState extends State<DisplayJournal> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
         appBar: AppBar(
           title: Text('Journal Entry'),
         ),

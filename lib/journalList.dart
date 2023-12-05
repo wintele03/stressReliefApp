@@ -7,7 +7,6 @@ import 'displayJournal.dart';
 class JournalList extends StatefulWidget {
   @override
   _JournalListState createState() => _JournalListState();
-
 }
 
 class _JournalListState extends State<JournalList> {
@@ -24,6 +23,7 @@ class _JournalListState extends State<JournalList> {
   Widget build(BuildContext context){
 
     return Scaffold(
+        backgroundColor: Color.fromRGBO(80, 80, 100, 1.0),
         appBar: AppBar(
           title: Text('Your past Journal Entries: '),
         ),
