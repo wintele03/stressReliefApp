@@ -28,7 +28,8 @@ class _AddHomeworkState extends State<AddHomework> {
             color: appColors.deepBlue,
           ),
           title: Text('Add Homework Assignments', style: TextStyle(
-              color: appColors.deepBlue
+              color: appColors.deepBlue,
+            fontWeight: FontWeight.bold,
           ),
           ),
         ),
@@ -41,12 +42,13 @@ class _AddHomeworkState extends State<AddHomework> {
                 children: [
                   Text(
                     'Title of Homework Assignment: ', style: TextStyle(
-                      color: appColors.deepBlue
+                      color: appColors.deepBlue,
+                      fontWeight: FontWeight.bold,
                   ),
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 140,
                     child: Center(
                       child: TextField(
                         controller: nameController,
@@ -62,12 +64,13 @@ class _AddHomeworkState extends State<AddHomework> {
                 children: [
                   Text(
                     'Time (00:00): ', style: TextStyle(
-                      color: appColors.deepBlue
+                      color: appColors.deepBlue,
+                      fontWeight: FontWeight.bold,
                   ),
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 40,
                     child: Center(
                       child: TextField(
                         controller: hourController,
@@ -78,7 +81,7 @@ class _AddHomeworkState extends State<AddHomework> {
                   SizedBox(width: 20),
                   Container(
                       height: 40,
-                      width: 60,
+                      width: 40,
                       child: Center(
                         child: TextField(
                           controller: minuteController,
@@ -93,12 +96,13 @@ class _AddHomeworkState extends State<AddHomework> {
                 children: [
                   Text(
                     'Date (MM/DD/YYYY): ', style: TextStyle(
-                      color: appColors.deepBlue
+                      color: appColors.deepBlue,
+                      fontWeight: FontWeight.bold,
                   ),
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 40,
                     child: Center(
                       child: TextField(
                         controller: monthController,
@@ -109,7 +113,7 @@ class _AddHomeworkState extends State<AddHomework> {
                   SizedBox(width: 20),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 40,
                     child: Center(
                       child: TextField(
                         controller: dayController,
@@ -138,10 +142,12 @@ class _AddHomeworkState extends State<AddHomework> {
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: appColors.Yellow
+                          backgroundColor: appColors.Yellow,
+                          fixedSize: Size(250, 40),
                       ),
                       child: Text('Add Homework Assignment', style: TextStyle(
-                          color: appColors.deepBlue
+                          color: appColors.deepBlue,
+                          fontWeight: FontWeight.bold,
                       ),
                       ),
                       onPressed: () {
@@ -152,6 +158,12 @@ class _AddHomeworkState extends State<AddHomework> {
                         else {
                           print ("Due date for homework assignment must be in the future");
                         }
+                        nameController.clear();
+                        hourController.clear();
+                        monthController.clear();
+                        minuteController.clear();
+                        dayController.clear();
+                        yearController.clear();
                       },
                     ),
                   ]

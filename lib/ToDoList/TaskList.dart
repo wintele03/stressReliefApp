@@ -29,7 +29,8 @@ class _TaskListState extends State<TaskList> {
           ),
           backgroundColor: appColors.darkGreen,
           title: Text('Tasks I Need To Complete: ', style: TextStyle(
-              color: appColors.Cream
+              color: appColors.Cream,
+              fontWeight: FontWeight.bold,
           ),
           ),
         ),
@@ -46,11 +47,13 @@ class _TaskListState extends State<TaskList> {
                           tileColor: appColors.Cream,
                           title: Text(
                             taskList[index].taskName, style: TextStyle(
-                              color: appColors.darkGreen
+                              color: appColors.darkGreen,
+                              fontSize: 20,
                           ),),
                           subtitle: Text(
                             taskList[index].taskDueDate, style: TextStyle(
-                              color: appColors.darkGreen
+                              color: appColors.darkGreen,
+                              fontSize: 16,
                           ),
                           ),
                           controlAffinity:
@@ -64,7 +67,7 @@ class _TaskListState extends State<TaskList> {
                           activeColor: appColors.darkGreen,
                           checkColor: appColors.Cream,
                           secondary: IconButton(
-                            icon: Icon(Icons.delete),
+                            icon: Icon(Icons.delete, size: 25),
                             color: appColors.darkGreen,
                           onPressed: ()  {
                             setState(() {

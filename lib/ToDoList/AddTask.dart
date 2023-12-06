@@ -23,7 +23,8 @@ class _AddTaskState extends State<AddTask> {
         appBar: AppBar(
           backgroundColor: appColors.darkGreen,
           title: Text('Add a Task', style: TextStyle(
-              color: appColors.Cream
+              color: appColors.Cream,
+              fontWeight: FontWeight.bold,
           ),
           ),
         ),
@@ -36,13 +37,14 @@ class _AddTaskState extends State<AddTask> {
                 children: [
                   Text(
                     'Name of Task: ', style: TextStyle(
-                      color: appColors.deepGreen
+                      color: appColors.deepGreen,
+                      fontWeight: FontWeight.bold,
                   ),
 
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 160,
                     child: Center(
                       child: TextField(
                         controller: nameController,
@@ -58,12 +60,13 @@ class _AddTaskState extends State<AddTask> {
                 children: [
                   Text(
                     'Date (MM/DD/YYYY): ', style: TextStyle(
-                      color: appColors.deepGreen
+                      color: appColors.deepGreen,
+                      fontWeight: FontWeight.bold,
                   ),
                   ),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 40,
                     child: Center(
                       child: TextField(
                         controller: monthController,
@@ -74,7 +77,7 @@ class _AddTaskState extends State<AddTask> {
                   SizedBox(width: 20),
                   Container(
                     height: 40,
-                    width: 60,
+                    width: 40,
                     child: Center(
                       child: TextField(
                         controller: dayController,
@@ -96,17 +99,19 @@ class _AddTaskState extends State<AddTask> {
                 ],
               ),
               SizedBox(
-                height: 20,
+                height: 25,
               ),
               Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: appColors.darkGreen
+                          backgroundColor: appColors.darkGreen,
+                          fixedSize: Size(250, 40),
                       ),
                       child: Text('Add Task to Your To-Do List', style: TextStyle(
-                          color: appColors.Cream
+                          color: appColors.Cream,
+                          fontWeight: FontWeight.bold,
                       ),
                       ),
                       onPressed: () {
@@ -117,6 +122,10 @@ class _AddTaskState extends State<AddTask> {
                         else {
                           print ("Due date for task must be in the future");
                         }
+                        nameController.clear();
+                        monthController.clear();
+                        dayController.clear();
+                        yearController.clear();
                       },
                     ),
                   ]
