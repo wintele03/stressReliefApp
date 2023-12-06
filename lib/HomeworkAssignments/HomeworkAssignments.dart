@@ -25,20 +25,24 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
             ),
             backgroundColor: appColors.Yellow,
             title: Text("Homework Assignments", style: TextStyle(
-              color: appColors.deepBlue
+              color: appColors.deepBlue,
+              fontWeight: FontWeight.bold,
             ),
             ),
           ),
           body: Center (
             child: Column (
               children: <Widget> [
-                SizedBox(height: 30),
+                SizedBox(height: 60),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: appColors.Yellow
+                      backgroundColor: appColors.Yellow,
+                      fixedSize: Size(250, 40),
                   ),
                   child: Text ('Add Homework Assignments', style: TextStyle(
-                    color: appColors.deepBlue
+                    color: appColors.deepBlue,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
                   ),
                   ),
                   onPressed: () {
@@ -49,10 +53,13 @@ class _HomeworkAssignmentsState extends State<HomeworkAssignments> {
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: appColors.Yellow
+                      backgroundColor: appColors.Yellow,
+                      fixedSize: Size(250, 40),
                 ),
                 child: Text ("View Homework Assignments", style: TextStyle(
-                    color: appColors.deepBlue
+                    color: appColors.deepBlue,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
                 ),),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
