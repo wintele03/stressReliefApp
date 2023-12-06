@@ -21,8 +21,7 @@ class _DisplayDrawingState extends State<DisplayDrawing> {
   Widget build(BuildContext context) {
     Sketch s = widget.drawingSketch;
     noti.setSketch(sketch: s);
-
-    _displayImage(context);
+    //_displayImage(context);
 
     return Scaffold(
         backgroundColor: appColors.darkMode,
@@ -39,21 +38,11 @@ class _DisplayDrawingState extends State<DisplayDrawing> {
                 Scribble(
                   notifier: noti,
                   drawPen: false,
+                  drawEraser: true,
                 ),
               ],
             ),
           ),
-        )
-    );
-  }
-
-  Future<void> _displayImage(BuildContext context) async {
-    final img = await noti.renderImage();
-    showDialog (
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(widget.drawingTitle),
-          content: Image.memory(img.buffer.asUint8List()),
         )
     );
   }
