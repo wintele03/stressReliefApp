@@ -18,22 +18,24 @@ class _ToDoListState extends State<ToDoList> {
       appBar: AppBar(
         backgroundColor: appColors.darkGreen,
         title: Text("To-Do List", style: TextStyle(
-            color: appColors.Cream
+            color: appColors.Cream,
+            fontWeight: FontWeight.bold,
         ),
         ),
       ),
       body: Center (
           child: Column (
             children: <Widget> [
-              SizedBox(
-                height: 50,
-              ),
+              SizedBox(height: 60),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: appColors.darkGreen
+                    backgroundColor: appColors.darkGreen,
+                    fixedSize: Size(250, 40),
                 ),
                 child: Text ('Add Task', style: TextStyle(
-                    color: appColors.Cream
+                    color: appColors.Cream,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
                 ),
                 ),
                 onPressed: () {
@@ -44,10 +46,13 @@ class _ToDoListState extends State<ToDoList> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: appColors.darkGreen
+                    backgroundColor: appColors.darkGreen,
+                    fixedSize: Size(250, 40),
                 ),
                 child: Text ("View To-Do List", style: TextStyle(
-                    color: appColors.Cream
+                    color: appColors.Cream,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
                 ),),
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {

@@ -30,7 +30,8 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
           ),
           backgroundColor: appColors.Yellow,
           title: Text('Homework Assignments Due: ', style: TextStyle(
-              color: appColors.deepBlue
+              color: appColors.deepBlue,
+              fontWeight: FontWeight.bold,
           ),
           ),
         ),
@@ -47,16 +48,19 @@ class _HomeworkAssignmentsListState extends State<HomeworkAssignmentsList> {
                           tileColor: appColors.Cream,
                           title: Text(
                             homeworkAssignmentsList[index].assignmentName, style: TextStyle(
-                              color: appColors.deepBlue
+                              color: appColors.deepBlue,
+                              fontSize: 18,
                           ),),
                           subtitle: Text(
                             homeworkAssignmentsList[index].dueDate, style: TextStyle(
-                              color: appColors.deepBlue
+                              color: appColors.deepBlue,
+                              fontSize: 16,
                           ),
                           ),
                           trailing: Icon(
                             Icons.delete,
                             color: appColors.deepBlue,
+                            size: 25,
                           ),
                           onTap: ()  {
                             setState(() {
