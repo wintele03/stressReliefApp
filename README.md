@@ -4,15 +4,40 @@ TODO: add more description
 
 
 ## Features:
- - Youtube Videos
- - Dealine tracker
- - Homework Assignment tracker
- - To-Do List tracker
- - Journaling
- - Drawing
- - Setting Alarms
- - Mood tracker
 
+### Database
+-All data input from users is stored in an external database to allow for access between use sessions
+
+### Alarms
+-These alarms can be used to alleviate the stress of remembering important meetings, appointments, etc.
+
+-Alarms can be used for reminding yourself to sleep, helping to reduce cortisol levels
+
+-Alarms are able to repeat on selected days, be named, send push notifications, use default or custom sounds as the alarm
+
+### Deadlines
+-deadlines can be used for keeping track of various deadlines in the order that they will occur.
+
+-Able to remove deadlines if they don't need to be kept track of
+
+### Mood Tracking
+-Mood tracking to keep track of your moods over many days
+
+-Track activities in relation to moods
+
+-Display graph of moods vs activities to find correlations to help determine if certain activities help or hurt the user's stress levels
+
+### Youtube Videos
+-Users can find calming videos to help relieve stress
+
+-users can favorite videos that they like for quicker access
+
+### Journal
+-Users can write journal entries 
+
+-Users can make doodle journal entries. 
+
+-Users can access and look at previous journal entries
 
 ## Why is this useful?:
  - It is a helpful tool for a busy person needing to managing their stress.
